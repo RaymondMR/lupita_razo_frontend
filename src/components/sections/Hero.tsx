@@ -1,12 +1,12 @@
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
 import { buttonClasses } from '../ui/button'
+import { AnchorLink } from '../ui/AnchorLink'
 import { CertificationSeal } from '../ui/CertificationSeal'
 
 /**
  * Hero (DESIGN_SPEC §9.1): propuesta anti-miedo + sello de certificación.
- * CTAs funcionales desde ya; en Fase 4.2/4.3 el primary apuntará a #contacto
- * cuando exista la sección de contacto con formulario.
+ * CTA primary → #contacto (formulario); secondary → WhatsApp con atribución.
  */
 export function Hero() {
   return (
@@ -31,16 +31,16 @@ export function Hero() {
             tratamiento con costos claros, sin compromiso.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <AnchorLink id="contacto" className={buttonClasses('primary')}>
+              Agenda tu valoración
+            </AnchorLink>
             <a
               href={whatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonClasses('primary')}
+              className={buttonClasses('secondary')}
             >
-              Agenda tu valoración
-            </a>
-            <a href={site.phoneHref} className={buttonClasses('secondary')}>
-              Llámanos: {site.phoneDisplay}
+              Escríbenos por WhatsApp
             </a>
           </div>
         </div>

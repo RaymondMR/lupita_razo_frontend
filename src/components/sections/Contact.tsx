@@ -1,0 +1,87 @@
+import { MapPin, MessageCircle, Phone } from 'lucide-react'
+import { site } from '../../data/site'
+import { whatsAppUrl } from '../../lib/whatsapp'
+import { buttonClasses } from '../ui/button'
+
+/**
+ * Ubicación y contacto (DESIGN_SPEC §9.11): datos directos + CTA final.
+ * El formulario (canal secundario) se integra en la Fase 4.3 en la columna
+ * derecha, junto a la card de WhatsApp.
+ */
+export function Contact() {
+  return (
+    <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-20">
+      <div className="mx-auto max-w-content px-4 py-16 md:px-6 md:py-24">
+        <h2
+          id="contacto-title"
+          className="font-display text-h2 font-semibold text-text-primary"
+        >
+          Ubicación y contacto
+        </h2>
+        <div className="mt-8 grid gap-8 lg:grid-cols-2">
+          <div className="space-y-5">
+            <p className="flex items-start gap-3 text-body text-text-body">
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+              <span>
+                {site.address}
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-2 font-medium text-link underline-offset-4 hover:text-link-hover hover:underline"
+                >
+                  Cómo llegar
+                </a>
+              </span>
+            </p>
+            <p className="flex items-center gap-3 text-body text-text-body">
+              <Phone className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+              <a
+                href={site.phoneHref}
+                className="font-medium text-link underline-offset-4 hover:text-link-hover hover:underline"
+              >
+                {site.phoneDisplay}
+              </a>
+            </p>
+            <p className="flex items-center gap-3 text-body text-text-body">
+              <MessageCircle className="h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+              <a
+                href={whatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-link underline-offset-4 hover:text-link-hover hover:underline"
+              >
+                WhatsApp {site.phoneDisplay}
+              </a>
+            </p>
+            {/* TODO: horarios cuando el cliente los confirme (brief §8.2) */}
+          </div>
+
+          <div className="rounded-card border border-border bg-bg-card p-6 shadow-card md:p-8">
+            <h3 className="font-display text-lead font-semibold text-text-primary">
+              Agenda por WhatsApp
+            </h3>
+            <p className="mt-2 text-body text-text-body">
+              Es la vía más rápida: te respondemos el mismo día hábil. Si tu
+              caso es una urgencia, dilo en el mensaje y lo atendemos con
+              prioridad.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses('primary')}
+              >
+                Abrir WhatsApp
+              </a>
+              <a href={site.phoneHref} className={buttonClasses('secondary')}>
+                Llamar ahora
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,56 @@
+import { Microscope, RotateCw, ScanLine } from 'lucide-react'
+
+const TECH = [
+  {
+    icon: Microscope,
+    name: 'Microscopio',
+    benefit: 'Vemos detalles que a simple vista no se ven: tratamos solo lo necesario.',
+  },
+  {
+    icon: ScanLine,
+    name: 'Radiografía digital',
+    benefit: 'Diagnóstico en minutos, con menor radiación que la radiografía tradicional.',
+  },
+  {
+    icon: RotateCw,
+    name: 'Instrumentación rotatoria NiTi',
+    benefit: 'Limpieza del conducto más rápida y precisa: citas más cortas y cómodas.',
+  },
+] as const
+
+/**
+ * Por qué elegirnos / tecnología (DESIGN_SPEC §9.6): término técnico con el
+ * beneficio traducido a lenguaje paciente debajo (patrón del brief §7.3.4).
+ */
+export function Technology() {
+  return (
+    <section
+      id="tecnologia"
+      aria-labelledby="tecnologia-title"
+      className="scroll-mt-20 bg-bg-subtle"
+    >
+      <div className="mx-auto max-w-content px-4 py-16 md:px-6 md:py-24">
+        <h2
+          id="tecnologia-title"
+          className="font-display text-h2 font-semibold text-text-primary"
+        >
+          Tecnología que se siente en el resultado
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {TECH.map((item) => (
+            <article
+              key={item.name}
+              className="rounded-card border border-border bg-bg-card p-6 shadow-card"
+            >
+              <item.icon className="h-8 w-8 text-teal" aria-hidden="true" />
+              <h3 className="mt-4 font-display text-lead font-semibold text-text-primary">
+                {item.name}
+              </h3>
+              <p className="mt-2 text-body text-text-body">{item.benefit}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
