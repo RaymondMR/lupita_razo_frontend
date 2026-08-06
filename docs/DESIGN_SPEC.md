@@ -97,7 +97,7 @@ Distribución 60-30-10: crema/blanco dominante (60 %), petróleo + neutros estru
 | Token | Light | Dark | Contraste medido (light / dark) | Uso |
 |---|---|---|---|---|
 | `--color-bg-page` | `#F7F5E7` | `#151A21` | — | Fondo general (nunca negro puro en dark) |
-| `--color-bg-card` | `#FFFFFF` | `#1D242E` | — | Cards, inputs, navbar móvil |
+| `--color-bg-card` | `#FFFFFF` | `#26313F` | — | Cards, inputs, navbar móvil (dark: 1.33:1 sobre page; texto body 7.5:1, secundario 4.9:1 sobre card) |
 | `--color-bg-subtle` | `#E9EEF2` | `#1A212B` | — | Secciones alternas |
 | `--color-text-primary` | `#1F232B` | `#EDE9DD` | 14.4:1 / 14.4:1 sobre page | Titulares, texto principal |
 | `--color-text-body` | `#3B424B` | `#BEC4CC` | 9.3:1 / 10:1 sobre page | Body |

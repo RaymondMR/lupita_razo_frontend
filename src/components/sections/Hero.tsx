@@ -59,7 +59,7 @@ export function Hero() {
       <div className="relative mx-auto max-w-content px-4 py-20 md:px-6 md:py-28">
         <div className="max-w-2xl">
           <p className="text-caption font-medium uppercase tracking-widest text-brand">
-            {site.tagline} — Morelia, Mich.
+            {site.tagline} — Uruapan, Mich.
           </p>
           <h1
             id="hero-title"

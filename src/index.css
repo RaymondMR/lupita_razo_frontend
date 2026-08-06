@@ -99,7 +99,7 @@
 /* ── Overrides DARK: fondo no negro, acentos suavizados, +1 peso en body ── */
 .dark {
   --bg-page: #151a21;
-  --bg-card: #1d242e;
+  --bg-card: #26313f;
   --bg-subtle: #1a212b;
   --text-primary: #ede9dd;     /* off-white cálido, no blanco puro */
   --text-body: #bec4cc;

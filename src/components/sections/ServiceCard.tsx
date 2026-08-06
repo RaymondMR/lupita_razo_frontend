@@ -16,7 +16,7 @@ export function ServiceCard({ service }: { service: Service }) {
   return (
     <article
       className={cn(
-        'flex h-full flex-col rounded-card border border-border bg-bg-card p-6 shadow-card transition-shadow hover:shadow-card-hover',
+        'flex h-full flex-col rounded-card border border-border bg-bg-card p-6 shadow-card transition-all duration-200 hover:scale-105 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:scale-100',
         service.featured && 'lg:flex-row lg:items-center lg:gap-8',
       )}
     >
