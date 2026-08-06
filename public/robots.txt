@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: actualizar al dominio propio cuando se conecte (brief §8.7)
+Sitemap: https://lupita-razo-dental.pages.dev/sitemap.xml

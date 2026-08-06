@@ -1,4 +1,5 @@
 import { site } from '../data/site'
+import { useDocumentMeta } from '../lib/useDocumentMeta'
 
 /**
  * Aviso de privacidad LFPDPPP (DESIGN_SPEC §9.13), adaptado de
@@ -8,6 +9,10 @@ import { site } from '../data/site'
  * TODO: confirmar C.P. (brief §8.2) y revisión legal final del texto.
  */
 export default function PrivacyPage() {
+  useDocumentMeta(
+    `Aviso de Privacidad — ${site.name}`,
+    'Aviso de privacidad de Odontología Lupita & Pepe: qué datos recabamos, con qué finalidad y cómo ejercer tus derechos ARCO.',
+  )
   return (
     <article className="mx-auto max-w-prose px-4 py-14 md:px-6 md:py-20">
       <h1 className="font-display text-h1 font-bold text-text-primary">

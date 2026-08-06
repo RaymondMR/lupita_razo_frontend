@@ -1,4 +1,5 @@
 import { services } from '../../data/services'
+import { Reveal } from '../ui/Reveal'
 import { ServiceCard } from './ServiceCard'
 
 /**
@@ -24,8 +25,14 @@ export function Services() {
           cuidado dental en un solo lugar.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+          {services.map((service, i) => (
+            <Reveal
+              key={service.id}
+              delay={i * 60}
+              className={service.featured ? 'lg:col-span-2' : undefined}
+            >
+              <ServiceCard service={service} />
+            </Reveal>
           ))}
         </div>
       </div>

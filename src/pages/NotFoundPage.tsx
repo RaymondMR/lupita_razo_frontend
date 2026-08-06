@@ -2,9 +2,11 @@ import { Link } from 'react-router'
 import { site } from '../data/site'
 import { buttonClasses } from '../components/ui/button'
 import { whatsAppUrl } from '../lib/whatsapp'
+import { useDocumentMeta } from '../lib/useDocumentMeta'
 
 /** Página 404 (DESIGN_SPEC §9.14). */
 export default function NotFoundPage() {
+  useDocumentMeta(`Página no encontrada — ${site.name}`)
   return (
     <section className="mx-auto max-w-prose px-4 py-20 text-center md:px-6">
       <h1 className="font-display text-h1 font-bold text-text-primary">

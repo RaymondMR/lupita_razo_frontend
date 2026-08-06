@@ -1,4 +1,5 @@
 import { Microscope, RotateCw, ScanLine } from 'lucide-react'
+import { Reveal } from '../ui/Reveal'
 
 const TECH = [
   {
@@ -37,17 +38,16 @@ export function Technology() {
           Tecnología que se siente en el resultado
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {TECH.map((item) => (
-            <article
-              key={item.name}
-              className="rounded-card border border-border bg-bg-card p-6 shadow-card"
-            >
-              <item.icon className="h-8 w-8 text-teal" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-lead font-semibold text-text-primary">
-                {item.name}
-              </h3>
-              <p className="mt-2 text-body text-text-body">{item.benefit}</p>
-            </article>
+          {TECH.map((item, i) => (
+            <Reveal key={item.name} delay={i * 60}>
+              <article className="h-full rounded-card border border-border bg-bg-card p-6 shadow-card">
+                <item.icon className="h-8 w-8 text-teal" aria-hidden="true" />
+                <h3 className="mt-4 font-display text-lead font-semibold text-text-primary">
+                  {item.name}
+                </h3>
+                <p className="mt-2 text-body text-text-body">{item.benefit}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
