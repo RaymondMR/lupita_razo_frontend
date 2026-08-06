@@ -2,11 +2,11 @@ import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
 import { buttonClasses } from '../ui/button'
+import { ContactForm } from './ContactForm'
 
 /**
- * Ubicación y contacto (DESIGN_SPEC §9.11): datos directos + CTA final.
- * El formulario (canal secundario) se integra en la Fase 4.3 en la columna
- * derecha, junto a la card de WhatsApp.
+ * Ubicación y contacto (DESIGN_SPEC §9.11): datos directos + WhatsApp
+ * (canal primario) + ContactForm (canal secundario, primero en móvil).
  */
 export function Contact() {
   return (
@@ -55,30 +55,35 @@ export function Contact() {
               </a>
             </p>
             {/* TODO: horarios cuando el cliente los confirme (brief §8.2) */}
+
+            <div className="rounded-card border border-border bg-bg-card p-6 shadow-card">
+              <h3 className="font-display text-lead font-semibold text-text-primary">
+                Agenda por WhatsApp
+              </h3>
+              <p className="mt-2 text-body text-text-body">
+                Es la vía más rápida: te respondemos el mismo día hábil. Si tu
+                caso es una urgencia, dilo en el mensaje y lo atendemos con
+                prioridad.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={whatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses('primary')}
+                >
+                  Abrir WhatsApp
+                </a>
+                <a href={site.phoneHref} className={buttonClasses('secondary')}>
+                  Llamar ahora
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-card border border-border bg-bg-card p-6 shadow-card md:p-8">
-            <h3 className="font-display text-lead font-semibold text-text-primary">
-              Agenda por WhatsApp
-            </h3>
-            <p className="mt-2 text-body text-text-body">
-              Es la vía más rápida: te respondemos el mismo día hábil. Si tu
-              caso es una urgencia, dilo en el mensaje y lo atendemos con
-              prioridad.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={whatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClasses('primary')}
-              >
-                Abrir WhatsApp
-              </a>
-              <a href={site.phoneHref} className={buttonClasses('secondary')}>
-                Llamar ahora
-              </a>
-            </div>
+          {/* Canal secundario: formulario (spec §9.12). Primero en móvil. */}
+          <div className="order-first lg:order-none">
+            <ContactForm />
           </div>
         </div>
       </div>
