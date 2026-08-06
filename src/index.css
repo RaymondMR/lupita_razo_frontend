@@ -1,113 +1,157 @@
+/* ============================================================================
+   Odontología Lupita & Pepe — Tokens de diseño (Tailwind CSS v4, CSS-first)
+   Fuente normativa: docs/DESIGN_SPEC.md §7 (si divergen, la spec gana).
+   Paleta y tipografías aprobadas por el cliente vía brief §2 (2026-08-06).
+   Contraste medido por combinación — ratios reales en DESIGN_SPEC §7.2.
+   ============================================================================ */
 @import "tailwindcss";
 
+/* Dark mode por clase .dark (persistida; default prefers-color-scheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Tokens semánticos → utilities (valores abajo, en :root / .dark) ── */
+@theme inline {
+  /* Color — superficies (60 %, dominante) */
+  --color-bg-page: var(--bg-page);
+  --color-bg-card: var(--bg-card);
+  --color-bg-subtle: var(--bg-subtle);
+
+  /* Color — texto y estructura (30 %) */
+  --color-text-primary: var(--text-primary);
+  --color-text-body: var(--text-body);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface-structural: var(--surface-structural);
+
+  /* Color — marca, links y acento (10 %) */
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-teal: var(--teal);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Tipografía — familias (self-hosted, @fontsource-variable/*) */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Fraunces Variable", Georgia, "Times New Roman", serif;
+
+  /* Tipografía — escala modular 1.250, base 16px, grid 4px */
+  --text-caption: 0.8125rem;                 /* 13px */
+  --text-caption--line-height: 1.4;
+  --text-body: 1rem;                         /* 16px */
+  --text-body--line-height: 1.55;
+  --text-lead: 1.25rem;                      /* 20px */
+  --text-lead--line-height: 1.55;
+  --text-h3: 2rem;                           /* 32px */
+  --text-h3--line-height: 1.25;
+  --text-h2: 2.5rem;                         /* 40px */
+  --text-h2--line-height: 1.2;
+  --text-h1: clamp(2rem, 4vw, 3rem);         /* 32→48px fluido */
+  --text-h1--line-height: 1.15;
+  --text-display: clamp(2.5rem, 6vw, 3.75rem); /* 40→60px fluido */
+  --text-display--line-height: 1.05;
+
+  /* Radius semánticos */
+  --radius-input: 6px;
+  --radius-card: 12px;
+  --radius-pill: 50px;
+
+  /* Sombras */
+  --shadow-card: 0 1px 3px rgb(31 35 43 / 0.08);
+  --shadow-card-hover: 0 4px 12px rgb(31 35 43 / 0.12);
+
+  /* Anchos máximos (max-w-content / max-w-prose) */
+  --container-content: 75rem;  /* 1200px */
+  --container-prose: 65ch;     /* medida de lectura */
+}
+
+/* ── Valores LIGHT (paleta del brief §2) ── */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --bg-page: #f7f5e7;          /* crema cálido (anti "blanco de hospital") */
+  --bg-card: #ffffff;
+  --bg-subtle: #e9eef2;
+  --text-primary: #1f232b;     /* carbón */
+  --text-body: #3b424b;
+  --text-secondary: #5d6b75;
+  --border: #d5dbe1;           /* solo decorativo/divisores */
+  --border-strong: #7c8b97;    /* bordes de input (≥ 3:1) */
+  --surface-structural: #345e7d;
+  --brand: #345e7d;            /* azul petróleo — marca, navbar, headings alt */
+  --brand-strong: #26455c;     /* footer, hover de brand */
+  --teal: #178596;             /* SOLO gráfico/iconos (3:1 UI), nunca texto */
+  --link: #127381;             /* teal oscurecido hasta AA para texto (5.05:1) */
+  --link-hover: #0a5560;
+  --accent: #e8a33d;           /* ámbar — EXCLUSIVO de accionables (CTAs) */
+  --accent-hover: #d18f2b;
+  --accent-foreground: #1f232b;
+  --danger: #c0392b;
+  --success: #1e7e4d;
+  --warning: #8a5a00;
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* ── Overrides DARK: fondo no negro, acentos suavizados, +1 peso en body ── */
+.dark {
+  --bg-page: #151a21;
+  --bg-card: #1d242e;
+  --bg-subtle: #1a212b;
+  --text-primary: #ede9dd;     /* off-white cálido, no blanco puro */
+  --text-body: #bec4cc;
+  --text-secondary: #93a0ab;
+  --border: #333e4b;
+  --border-strong: #647484;
+  --surface-structural: #10151b;
+  --brand: #8fb3cc;            /* petróleo aclarado para fondos oscuros */
+  --brand-strong: #10151b;
+  --teal: #4fb9c9;
+  --link: #4fb9c9;
+  --link-hover: #7cd3df;
+  --accent: #eab157;
+  --accent-hover: #f0c27a;
+  --accent-foreground: #1f232b;
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
+/* ── Base (el único lugar donde @apply está permitido) ── */
+@layer base {
+  html {
+    color-scheme: light;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  .dark {
+    color-scheme: dark;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  body {
+    @apply bg-bg-page text-text-body font-sans antialiased;
+    font-size: var(--text-body);
+    line-height: 1.55;
   }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+  /* Halación en dark: +1 peso en texto corrido (TOKENS §2) */
+  .dark body {
+    font-weight: 500;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  /* Medida de lectura */
+  p,
+  li {
+    max-width: 65ch;
+  }
+  /* Focus visible global: anillo 2px + offset 2px */
+  :focus-visible {
+    outline: 2px dashed var(--color-accent);
+    outline-offset: 2px;
+  }
 }
