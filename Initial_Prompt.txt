@@ -1,0 +1,22 @@
+Objetivo:
+Desarrollar un sitio web moderno y profesional, full responsive, para un consultorio dental, con especialidad en endodoncia
+Pero aparte ofrecerá los servicios básicos de un dentista, diagnósticos, limpieza, extracciones, estética dental, etc...
+
+TAREA:
+Navega por la web, busca consultorios dentales principalmente en México y en Estados Unidos y obtén de ahí la inspiración y guías para el diseño del sitio web que nos ocupa
+
+No tengo fotos, ni logo del consultorio, puedes proponer unos provisionales en lo que el cliente me pasa sus fotos reales.
+
+Entregable: un documento similar al documento: "C:\Users\INGENIERO RAMON\Dropbox\Visual_Studio_Projects\__aaResources\Development and Deployment\Frontend Design\Frontend_Master-Plan\templates\PROJECT_BRIEF.md", que nos sirva para implementar el Frontend.
+
+Cualquier punto o cuestión que me corresponda aclarar, me preguntas
+
+Nombre comercial del consultorio: Odontología Lupita & Pepe
+Dirección: Combate de Acatlán No. 29, Col. Leandro Valle, Morelia, Michoacán, México.
+WhatsApp: +524434024856
+5 años de experiencia comprobada. 
+Certificación
+del Consejo Mexicano de Endodoncia: No. 5514689
+Cédulas Profesionales: 1829759 y 1829765
+Forma de pago: Se aclara en la primera entrevista
+Aviso de privacidad: adaptar el que se incluye aquí: "\Resources\aviso-privacidad.html"

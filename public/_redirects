@@ -1,0 +1,8 @@
+# SPA fallback para Cloudflare Pages.
+# Este archivo va en `public/` del proyecto (Vite lo copia tal cual a `dist/`).
+# Los archivos reales de public/ y los assets del build se sirven primero;
+# el rewrite solo aplica a rutas que no corresponden a un archivo existente
+# (las rutas del router del cliente). `200` = rewrite interno, no redirección.
+# Sin este archivo, recargar una ruta profunda (p. ej. /login) devuelve 404.
+# Referencia: standards/deployment-cloudflare-pages.md §3.
+/*    /index.html   200
