@@ -2,13 +2,13 @@ import type { Service } from '../../data/services'
 import { whatsAppUrl } from '../../lib/whatsapp'
 import { cn } from '../../lib/utils'
 import { AnchorLink } from '../ui/AnchorLink'
-import { CertificationSeal } from '../ui/CertificationSeal'
 
 const ATTR = 'Hola, vengo de la página web de Odontología Lupita & Pepe.'
 
 /**
  * Card de servicio (DESIGN_SPEC §10): icono teal + nombre + beneficio en
- * lenguaje paciente + acción. La de endodoncia es doble y lleva mini-sello.
+ * lenguaje paciente + acción. La de endodoncia es doble y enlaza a la
+ * sección de la especialidad.
  */
 export function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon
@@ -44,11 +44,6 @@ export function ServiceCard({ service }: { service: Service }) {
           </a>
         )}
       </div>
-      {service.featured && (
-        <div className="mt-6 shrink-0 self-center text-brand lg:mt-0">
-          <CertificationSeal size="sm" />
-        </div>
-      )}
     </article>
   )
 }

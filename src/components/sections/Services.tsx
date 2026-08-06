@@ -14,15 +14,18 @@ export function Services() {
       className="scroll-mt-20 bg-bg-subtle"
     >
       <div className="mx-auto max-w-content px-4 py-16 md:px-6 md:py-24">
+        <p className="text-caption font-medium uppercase tracking-widest text-brand">
+          Servicios
+        </p>
         <h2
           id="servicios-title"
-          className="font-display text-h2 font-semibold text-text-primary"
+          className="mt-2 font-display text-h2 font-semibold text-text-primary"
         >
-          Servicios
+          Todo tu cuidado.{' '}
+          <span className="font-editorial italic text-brand">En un solo lugar.</span>
         </h2>
         <p className="mt-3 max-w-prose text-lead text-text-body">
-          De la limpieza de rutina a la endodoncia de especialidad: todo tu
-          cuidado dental en un solo lugar.
+          De la limpieza de rutina a la endodoncia de especialidad.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (

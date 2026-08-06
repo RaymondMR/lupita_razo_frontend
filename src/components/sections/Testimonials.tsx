@@ -1,5 +1,6 @@
 import { Quote } from 'lucide-react'
 import { testimonials } from '../../data/testimonials'
+import { Reveal } from '../ui/Reveal'
 
 /**
  * Testimonios (DESIGN_SPEC §9.8): citas en Fraunces itálica (firma
@@ -21,11 +22,9 @@ export function Testimonials() {
           Lo que dicen nuestros pacientes
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <figure
-              key={t.name}
-              className="flex flex-col rounded-card border border-border bg-bg-card p-6 shadow-card"
-            >
+          {testimonials.map((t, i) => (
+            <Reveal key={t.name} delay={i * 60}>
+              <figure className="flex h-full flex-col rounded-card border border-border bg-bg-card p-6 shadow-card">
               <Quote className="h-6 w-6 text-teal" aria-hidden="true" />
               <blockquote className="mt-3 flex-1 font-editorial text-lead italic text-brand">
                 «{t.quote}»
@@ -44,7 +43,8 @@ export function Testimonials() {
                   </span>
                 )}
               </figcaption>
-            </figure>
+              </figure>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,18 +1,34 @@
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
+import { photos } from '../../assets/images'
 import { buttonClasses } from '../ui/button'
 import { AnchorLink } from '../ui/AnchorLink'
-import { CertificationSeal } from '../ui/CertificationSeal'
 
 /**
- * Hero (DESIGN_SPEC §9.1): propuesta anti-miedo + sello de certificación.
- * CTA primary → #contacto (formulario); secondary → WhatsApp con atribución.
+ * Hero (DESIGN_SPEC §9.1): propuesta anti-miedo sobre fotografía cálida del
+ * consultorio, con velo del color de página para conservar el contraste AA.
+ * La imagen es el LCP: carga eager con fetchpriority="high" (nunca lazy).
  */
 export function Hero() {
   return (
-    <section id="inicio" aria-labelledby="hero-title" className="scroll-mt-20">
-      <div className="mx-auto grid max-w-content items-center gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1fr_auto]">
-        <div>
+    <section
+      id="inicio"
+      aria-labelledby="hero-title"
+      className="relative scroll-mt-20 overflow-hidden"
+    >
+      <img
+        src={photos.heroClinica}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-r from-bg-page via-bg-page/85 to-bg-page/55"
+      />
+      <div className="relative mx-auto max-w-content px-4 py-20 md:px-6 md:py-28">
+        <div className="max-w-2xl">
           <p className="text-caption font-medium uppercase tracking-widest text-brand">
             {site.tagline} — Morelia, Mich.
           </p>
@@ -38,14 +54,11 @@ export function Hero() {
               href={whatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonClasses('secondary')}
+              className={buttonClasses('secondary', 'bg-bg-card/70')}
             >
               Escríbenos por WhatsApp
             </a>
           </div>
-        </div>
-        <div className="justify-self-center text-brand">
-          <CertificationSeal size="lg" />
         </div>
       </div>
     </section>

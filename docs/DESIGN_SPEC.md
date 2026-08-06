@@ -136,23 +136,9 @@ Escala modular 1.250, base 16px (TOKENS §3): caption 13 / body 16 / lead 20 / h
 
 ### 7.4 Firma visual
 
-**El Sello de Certificación** (`CertificationSeal`). La certificación del Consejo Mexicano de Endodoncia es el diferenciador #1 del sector (brief §3); se convierte en el elemento gráfico identitario, con la estética de los sellos profesionales/cédulas mexicanos:
+**Doble firma: la palabra editorial y la fotografía cálida.** (1) La frase emocional en **Fraunces itálica petróleo** («Salva tu diente natural.») — solo en el hero y en las citas de testimonios. (2) **Fotografía de tonos cálidos** (provisionales de banco libre, centralizadas y documentadas en `src/assets/images.ts` hasta que el cliente entregue las reales, brief §3): fondo del hero, microscopio en Endodoncia, equipo en Tecnología, consulta en Contacto. Nunca stock de "sonrisa con fondo blanco" genérico; las fotos de personas solo en contexto de consulta, nunca como retratos falsos de los doctores.
 
-```
-        ╭─────────────────────────╮
-      ╱   CONSEJO MEXICANO DE       ╲
-     │    ENDODONCIA    (arco sup)    │
-     │         ╭───╮                  │
-     │         │L&P│  monograma       │
-     │         ╰───╯  (o diente)      │
-      ╲   CERT. No. 5514689 (arco inf)╱
-        ╰─────────────────────────╯
-```
-
-- Círculo de doble anillo con texto en arco (SVG `textPath`), trazo petróleo sobre crema (light) / petróleo claro (dark); diámetro 120–160px.
-- Aparece **una vez por contexto de confianza**: hero (junto al H1), sección Endodoncia, y versión mini en la card de cada doctor. Nunca decorativo repetido.
-- Implementación: componente SVG propio, `role="img"` con `aria-label="Certificación del Consejo Mexicano de Endodoncia No. 5514689"`.
-- Complemento de la firma: la frase emocional en Fraunces itálica petróleo («Salva tu diente natural.») — el visitante debe poder reconocer el sitio solo por sello + frase.
+**El sello de certificación (`CertificationSeal`)** —firma original de esta spec— fue **degradado a distintivo discreto del footer por decisión del usuario (2026-08-06)**: vive solo en la columna legal, atenuado (`text-white/50`, ~56px), junto al texto de la certificación. No aparece en secciones. Si el cliente lo aprueba en vivo, puede reinstalarse en la sección de Endodoncia.
 
 ### 7.5 Otros elementos del sistema
 
@@ -197,10 +183,10 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 
 ### 9.1 HomePage — Hero (`#inicio`)
 
-- **Datos:** `site.ts` (claims), sello.
-- **Estructura:** H1 anti-miedo «Endodoncia sin dolor. Salva tu diente natural.» (frase "Salva tu diente natural" en Fraunces itálica) + lead + **CTA dual**: primary ámbar "Agenda tu valoración" (→ `#contacto`) + secondary "WhatsApp" (wa.me) + `CertificationSeal` a la derecha del texto en desktop, arriba en móvil.
+- **Datos:** `site.ts` (claims), foto de fondo del consultorio.
+- **Estructura:** H1 anti-miedo «Endodoncia sin dolor. Salva tu diente natural.» (frase "Salva tu diente natural" en Fraunces itálica) + lead + **CTA dual**: primary ámbar "Agenda tu valoración" (→ `#contacto`) + secondary "WhatsApp" (wa.me) + **fotografía de fondo** (consultorio cálido) con velo del color de página para legibilidad.
 - **Interacciones:** CTAs; scroll suave a anclas.
-- **Responsive:** 1 columna (sello 120px arriba) → 2 columnas `lg:` (texto / sello 160px).
+- **Responsive:** 1 columna; la foto de fondo cubre toda la sección (`object-cover`) con velo ~85 %.
 
 ### 9.2 Barra de confianza
 
@@ -218,14 +204,14 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 ### 9.4 Servicios (`#servicios`)
 
 - **Datos:** `services.ts` — 7 cards: **Endodoncia (destacada, card doble)** · Limpieza y prevención · Diagnóstico y radiografías · Extracciones · Estética dental · Resinas y restauraciones · Urgencias dentales.
-- **Estructura:** grid de cards (icono Lucide teal + nombre + frase de **beneficio**, no de procedimiento + link "Ver más" → `#endodoncia` o WhatsApp). Card de endodoncia doble ancho con mini-sello.
+- **Estructura:** grid de cards (icono Lucide teal + nombre + frase de **beneficio**, no de procedimiento + link "Ver más" → `#endodoncia` o WhatsApp). Card de endodoncia a doble ancho.
 - **Responsive:** 1 → 2 → 3 columnas; la destacada ocupa 2 en `lg:`.
 
 ### 9.5 Especialidad: Endodoncia (`#endodoncia`)
 
 - **Datos:** copy del brief + claims.
-- **Estructura:** qué es (lenguaje paciente), tecnología (microscopio, "sin dolor", "conserva tu pieza natural"), `CertificationSeal` grande + certificación No. 5514689 + **sub-bloque B2B "¿Eres dentista? Refiere a tu paciente"** con CTA WhatsApp (mensaje prellenado B2B).
-- **Responsive:** 1 columna → 2 `lg:` (texto / sello + B2B card).
+- **Estructura:** qué es (lenguaje paciente), tecnología (microscopio, "sin dolor", "conserva tu pieza natural"), fotografía del microscopio/trabajo clínico + certificación No. 5514689 en texto + **sub-bloque B2B "¿Eres dentista? Refiere a tu paciente"** con CTA WhatsApp (mensaje prellenado B2B).
+- **Responsive:** 1 columna → 2 `lg:` (texto / foto).
 
 ### 9.6 Por qué elegirnos / tecnología (`#tecnologia`)
 
@@ -236,7 +222,7 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 ### 9.7 Conoce al equipo (`#equipo`)
 
 - **Datos:** `team.ts` — Lupita & Pepe: cédulas 1829759/1829765, certificación endodoncia, 5 años de experiencia. `PENDIENTE` (brief §8.1): nombres completos, rol de cada uno y frase personal → mientras: roles provisionales marcados `TODO` y avatar con iniciales (sin fotos falsas).
-- **Estructura:** 2 cards con avatar de iniciales, rol, cédula, mini-sello en la del especialista.
+- **Estructura:** 2 cards con avatar de iniciales, rol, cédula, y la certificación en texto en la card del especialista.
 - **Responsive:** apilado → 2 columnas `md:`.
 
 ### 9.8 Testimonios (`#testimonios`)
@@ -286,10 +272,10 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 
 | Componente | Comportamiento |
 |---|---|
-| `CertificationSeal` (**firma §7.4**) | SVG circular con texto en arco; tamaños `sm` (64px, cards de equipo) / `md` (120px, hero) / `lg` (160px, endodoncia); `role="img"` + `aria-label`; trazo `brand` |
+| `CertificationSeal` (footer discreto, §7.4) | SVG circular con texto en arco; solo en la columna legal del footer, atenuado (~56px); `role="img"` + `aria-label`; trazo `currentColor` |
 | `WhatsAppFloat` | Fijo, 56px, ámbar; URL de `lib/whatsapp.ts` con mensaje de atribución; `aria-label`; visible en toda la landing |
 | `SymptomNavigator` | Chips-enlace (ancla o wa.me con síntoma prellenado); teclado; 44px mín |
-| `ServiceCard` | Icono Lucide teal + título + beneficio + link; endodoncia = variante doble con mini-sello |
+| `ServiceCard` | Icono Lucide teal + título + beneficio + link; endodoncia = variante doble con enlace a la especialidad |
 | `FaqAccordion` | `aria-expanded`, un item abierto, teclado, transición 150–200ms |
 | `ContactForm` | Validación en cliente + 4 estados (§12); POST a servicio externo; nunca doble submit; éxito con siguiente paso ("Te contactamos el mismo día") |
 | `ThemeToggle` | Alterna `.dark` en `<html>`, persiste `localStorage.theme`; iconos Sun/Moon |
@@ -304,11 +290,11 @@ Breakpoints estándar Tailwind (no redefinirlos); mobile-first:
 |---|---|---|---|
 | Grid de servicios | 1 col | 2 cols | 3 cols (endo doble) |
 | Header | hamburguesa + CTA | compacta | completa con anclas |
-| Hero | sello arriba, CTAs full-width | — | 2 cols, CTAs inline |
+| Hero | CTAs full-width | — | CTAs inline, foto de fondo |
 | Formulario/contacto | 1 col (form primero) | 1 col | 2 cols (datos + form) |
 | Equipo / testimonios | 1 col | 2 cols | 2–3 cols |
 
-Además: sin scroll horizontal en ningún ancho (**verificar 320px**); imágenes con `aspect-ratio` reservado; nada oculto en móvil que exista en desktop; touch targets ≥ 44px; sello y fotos escalan con `clamp()`/clases fluidas.
+Además: sin scroll horizontal en ningún ancho (**verificar 320px**); imágenes con `aspect-ratio` reservado; nada oculto en móvil que exista en desktop; touch targets ≥ 44px; las fotos escalan con clases fluidas.
 
 ---
 
@@ -350,4 +336,4 @@ Modalidad A (modalities/A-sin-backend.md §Fase 4). Cada sub-fase se prueba en `
 - [ ] Claims medibles presentes (5 años, Cert. CME 5514689, cédulas en footer); cero claims absolutos prohibidos; cero placeholders sin marcar `TODO` con su PENDIENTE del brief §8.
 - [ ] Teléfonos con formato `+52` y click-to-call; un solo número + WhatsApp en todo el sitio.
 - [ ] Aviso de privacidad LFPDPPP con cláusula de datos sensibles; leyenda "no sustituye una consulta médica" en footer.
-- [ ] Firma (sello + Fraunces editorial) presente y usada solo donde §7.4 lo permite; ámbar solo en accionables.
+- [ ] Firma (Fraunces editorial + fotografía cálida) presente y usada solo donde §7.4 lo permite; sello solo en footer; ámbar solo en accionables.

@@ -1,4 +1,5 @@
 import { Microscope, RotateCw, ScanLine } from 'lucide-react'
+import { photos } from '../../assets/images'
 import { Reveal } from '../ui/Reveal'
 
 const TECH = [
@@ -37,6 +38,12 @@ export function Technology() {
         >
           Tecnología que se siente en el resultado
         </h2>
+        <img
+          src={photos.tecnologiaRadiografia}
+          alt="Monitor de consultorio mostrando una radiografía panorámica dental"
+          loading="lazy"
+          className="mt-8 aspect-[16/7] w-full rounded-card object-cover shadow-card"
+        />
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {TECH.map((item, i) => (
             <Reveal key={item.name} delay={i * 60}>

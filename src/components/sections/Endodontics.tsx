@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react'
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
+import { photos } from '../../assets/images'
 import { buttonClasses } from '../ui/button'
-import { CertificationSeal } from '../ui/CertificationSeal'
 
 const B2B_MESSAGE =
   'Hola, soy dentista y quiero referir un paciente para tratamiento de endodoncia.'
@@ -24,8 +24,8 @@ export function Endodontics() {
       aria-labelledby="endodoncia-title"
       className="scroll-mt-20"
     >
-      <div className="mx-auto grid max-w-content items-center gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1fr_auto]">
-        <div>
+      <div className="mx-auto grid max-w-content items-center gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-2">
+        <div className="max-w-prose">
           <p className="text-caption font-medium uppercase tracking-widest text-brand">
             Especialidad certificada
           </p>
@@ -70,9 +70,12 @@ export function Endodontics() {
           </div>
         </div>
 
-        <div className="justify-self-center text-brand">
-          <CertificationSeal size="lg" />
-        </div>
+        <img
+          src={photos.endodonciaMicroscopio}
+          alt="Endodoncista realizando un tratamiento de conducto con microscopio dental"
+          loading="lazy"
+          className="aspect-[3/4] max-h-[560px] w-full rounded-card object-cover shadow-card"
+        />
       </div>
     </section>
   )

@@ -1,6 +1,7 @@
 import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
+import { photos } from '../../assets/images'
 import { buttonClasses } from '../ui/button'
 import { ContactForm } from './ContactForm'
 
@@ -20,6 +21,12 @@ export function Contact() {
         </h2>
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
           <div className="space-y-5">
+            <img
+              src={photos.contactoConsulta}
+              alt="Dentista sonriente explicando un tratamiento con un modelo dental a un paciente en consulta"
+              loading="lazy"
+              className="aspect-video w-full rounded-card object-cover shadow-card"
+            />
             <p className="flex items-start gap-3 text-body text-text-body">
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
               <span>
