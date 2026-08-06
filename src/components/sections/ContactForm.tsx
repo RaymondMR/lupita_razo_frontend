@@ -5,6 +5,12 @@ import { LoaderCircle } from 'lucide-react'
 import { services } from '../../data/services'
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
+import {
+  EMPTY_CONTACT,
+  validateContact,
+  type ContactErrors,
+  type ContactFields,
+} from '../../lib/contact-form'
 import { cn } from '../../lib/utils'
 import { buttonClasses } from '../ui/button'
 
@@ -12,46 +18,14 @@ import { buttonClasses } from '../ui/button'
  * Formulario de contacto (DESIGN_SPEC §9.12 y §12) — canal secundario de
  * agendamiento. Envía a Web3Forms (servicio externo, modalidad A); la
  * access key es pública por diseño y vive en VITE_WEB3FORMS_ACCESS_KEY.
+ * Validación en src/lib/contact-form.ts (testeada con Vitest, QG §8).
  *
  * 4 estados: idle / enviando / éxito / error (con alternativa WhatsApp).
  */
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 
-interface FormFields {
-  name: string
-  phone: string
-  email: string
-  service: string
-  message: string
-  privacy: boolean
-}
-
-type FormErrors = Partial<Record<keyof FormFields, string>>
-
-const EMPTY: FormFields = {
-  name: '',
-  phone: '',
-  email: '',
-  service: '',
-  message: '',
-  privacy: false,
-}
-
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined
-
-function validate(fields: FormFields): FormErrors {
-  const errors: FormErrors = {}
-  if (!fields.name.trim()) errors.name = 'Escribe tu nombre para saber cómo dirigirnos a ti.'
-  const digits = fields.phone.replace(/\D/g, '').replace(/^52/, '')
-  if (!/^\d{10}$/.test(digits))
-    errors.phone = 'Escribe tu teléfono a 10 dígitos (ej. 443 123 4567).'
-  if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email))
-    errors.email = 'Revisa tu correo: parece incompleto (ej. nombre@correo.com).'
-  if (!fields.privacy)
-    errors.privacy = 'Necesitamos tu consentimiento para responderte.'
-  return errors
-}
 
 const inputClasses = (hasError: boolean) =>
   cn(
@@ -60,11 +34,11 @@ const inputClasses = (hasError: boolean) =>
   )
 
 export function ContactForm() {
-  const [fields, setFields] = useState<FormFields>(EMPTY)
-  const [errors, setErrors] = useState<FormErrors>({})
+  const [fields, setFields] = useState<ContactFields>(EMPTY_CONTACT)
+  const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<FormStatus>('idle')
 
-  function set<K extends keyof FormFields>(key: K, value: FormFields[K]) {
+  function set<K extends keyof ContactFields>(key: K, value: ContactFields[K]) {
     setFields((f) => ({ ...f, [key]: value }))
     setErrors((e) => ({ ...e, [key]: undefined }))
   }
@@ -73,7 +47,7 @@ export function ContactForm() {
     e.preventDefault()
     if (status === 'sending') return // nunca doble submit
 
-    const validation = validate(fields)
+    const validation = validateContact(fields)
     setErrors(validation)
     if (Object.keys(validation).length > 0) return
 
