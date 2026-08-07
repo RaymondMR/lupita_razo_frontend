@@ -140,3 +140,14 @@ dist-ssr/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Archivos locales del entorno/autor — fuera del repo (decisión 2026-08-07).
+# Los 4 últimos estaban rastreados; salieron del índice con `git rm --cached`
+# (se conservan en disco local, pero ya no se versionan).
+.claude/
+.template.config/
+public/Lupita-razo.jpeg
+Initial_Frontend_Design_prompt.txt
+Mensaje00 Lupita&Pepe.md
+Lupita_Razo_Frontend.esproj
+Lupita_Razo_Frontend.slnx

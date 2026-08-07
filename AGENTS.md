@@ -19,7 +19,7 @@ Frontend del sitio web de **Odontología Lupita & Pepe**, un consultorio dental 
 - **ESLint 10** con flat config (`eslint.config.js`): `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`.
 - `clsx` + `tailwind-merge` → utilidad `cn()` en `src/lib/utils.ts`.
 - **Node 22** fijado en `.nvmrc` (el sistema puede tener otra versión; el build de Cloudflare Pages usa la del `.nvmrc`).
-- Integración con **Visual Studio**: proyecto `.esproj` (`Lupita_Razo_Frontend.esproj`) dentro de la solución `Lupita_Razo_Frontend.slnx`; el comando de inicio es `npm run dev`. Depuración en Edge/Chrome configurada en `.vscode/launch.json`.
+- Integración con **Visual Studio**: proyecto `.esproj` (`Lupita_Razo_Frontend.esproj`) dentro de la solución `Lupita_Razo_Frontend.slnx`; el comando de inicio es `npm run dev`. Depuración en Edge/Chrome configurada en `.vscode/launch.json`. **Nota (2026-08-07):** el `.esproj` y el `.slnx` son **locales** — están en `.gitignore` y no se clonan; en una máquina nueva el repo se usa solo con CLI (`npm run dev`).
 - Este proyecto sigue el **Frontend Master Plan** (`__aaResources/Development and Deployment/Frontend Design/Frontend_Master-Plan/`); el avance por fases se registra en el `STATE.md` de ese directorio.
 
 ## 3. Comandos
