@@ -204,7 +204,7 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 ### 9.4 Servicios (`#servicios`)
 
 - **Datos:** `services.ts` — 7 cards: **Endodoncia (destacada, card doble)** · Limpieza y prevención · Diagnóstico y radiografías · Extracciones · Estética dental · Resinas y restauraciones · Urgencias dentales.
-- **Estructura:** grid de cards (icono Lucide teal + nombre + frase de **beneficio**, no de procedimiento + link "Ver más" → `#endodoncia` o WhatsApp). Card de endodoncia a doble ancho.
+- **Estructura:** grid de cards (icono Lucide teal + nombre + frase de **beneficio**, no de procedimiento + link "Ver más" → `#endodoncia` o WhatsApp) + **tile de imagen a doble ancho** en primer lugar (foto de endodoncia con enlace a la sección de la especialidad). Desktop 3×3: tile (2 slots) + 7 cards.
 - **Responsive:** 1 → 2 → 3 columnas; la destacada ocupa 2 en `lg:`.
 
 ### 9.5 Especialidad: Endodoncia (`#endodoncia`)
