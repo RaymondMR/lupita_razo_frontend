@@ -15,8 +15,6 @@ export interface Service {
   /** Frase de beneficio (lenguaje paciente), no de procedimiento (brief §3.4). */
   benefit: string
   icon: LucideIcon
-  /** Endodoncia es el servicio estrella: card doble (brief §3.4). */
-  featured?: boolean
 }
 
 export const services: Service[] = [
@@ -26,7 +24,6 @@ export const services: Service[] = [
     benefit:
       'Salva tu diente natural y despídete del dolor, con precisión de especialista certificado.',
     icon: Microscope,
-    featured: true,
   },
   {
     id: 'limpieza',
