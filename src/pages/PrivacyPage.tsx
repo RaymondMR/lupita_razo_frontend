@@ -31,9 +31,10 @@ export default function PrivacyPage() {
         1. Responsable del tratamiento de tus datos
       </h2>
       <p className="mt-3 text-body">
-        <strong>{site.name}</strong>, con domicilio en {site.address}, C.P.{' '}
-        {site.postalCode}, es el responsable del tratamiento de tus datos
-        personales. Puedes contactarnos por WhatsApp o teléfono al{' '}
+        <strong>{site.name}</strong>, con domicilio en {site.address}
+        {site.postalCode ? `, C.P. ${site.postalCode},` : ','} es el responsable
+        del tratamiento de tus datos personales. Puedes contactarnos por WhatsApp
+        o teléfono al{' '}
         <a href={site.phoneHref} className="text-link underline underline-offset-2">
           {site.phoneDisplay}
         </a>

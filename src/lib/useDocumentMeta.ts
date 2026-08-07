@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { site } from '../data/site'
 
-const DEFAULT_TITLE = `${site.name} — Endodoncia y Odontología Integral en Morelia`
+const DEFAULT_TITLE = `${site.name} — Endodoncia y Odontología Integral en Uruapan`
 const DEFAULT_DESC = `${site.description} Agenda tu valoración por WhatsApp: ${site.phoneDisplay}.`
 
 /** Título y meta description por página (SPA: se actualizan al montar). */

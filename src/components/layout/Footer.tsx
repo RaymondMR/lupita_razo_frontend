@@ -31,14 +31,18 @@ export function Footer() {
           <ul className="mt-4 space-y-3 text-body text-white/90">
             <li className="flex items-start gap-2">
               <MapPin className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-              <a
-                href={site.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:underline"
-              >
-                {site.address} — Cómo llegar
-              </a>
+              {site.mapsUrl ? (
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-4 hover:underline"
+                >
+                  {site.address} — Cómo llegar
+                </a>
+              ) : (
+                <span>{site.address}</span>
+              )}
             </li>
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -97,7 +101,7 @@ export function Footer() {
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-content flex-col gap-1 px-4 py-5 text-caption text-white/70 md:flex-row md:items-center md:justify-between md:px-6">
           <p>© 2026 {site.name}. Todos los derechos reservados.</p>
-          <p>Morelia, Michoacán, México</p>
+          <p>{site.address}</p>
         </div>
       </div>
     </footer>

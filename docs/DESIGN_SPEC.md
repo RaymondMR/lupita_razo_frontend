@@ -18,9 +18,9 @@
 
 ## 1. El producto
 
-**Odontología Lupita & Pepe** es el sitio web de un consultorio dental de Morelia, Michoacán (Col. Leandro Valle), con especialidad certificada en endodoncia dentro de una oferta de odontología integral (limpieza, diagnóstico, extracciones, estética dental, resinas, urgencias).
+**Odontología Lupita & Pepe** es el sitio web de un consultorio dental de Uruapan, Michoacán, con especialidad certificada en endodoncia dentro de una oferta de odontología integral (limpieza, diagnóstico, extracciones, estética dental, resinas, urgencias).
 
-- **Audiencia:** pacientes adultos (25–65) de Morelia, mayoritariamente móvil, muchas veces con dolor activo y prisa; segmentos secundarios: dentistas que refieren (B2B) y pacientes de estética. Solo español (es-MX).
+- **Audiencia:** pacientes adultos (25–65) de Uruapan, mayoritariamente móvil, muchas veces con dolor activo y prisa; segmentos secundarios: dentistas que refieren (B2B) y pacientes de estética. Solo español (es-MX).
 - **El trabajo del sitio:** que el visitante agende una cita (WhatsApp o formulario) **en menos de 1 minuto** desde que entra. Toda decisión se mide contra esto.
 
 ---
@@ -245,7 +245,7 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 
 ### 9.11 Ubicación y contacto (`#contacto`)
 
-- **Datos:** `site.ts` — dirección Combate de Acatlán No. 29, Col. Leandro Valle, Morelia (C.P. PENDIENTE), teléfono `+52 443 402 4856` (`tel:`), WhatsApp. Horarios y link de Maps: PENDIENTE (brief §8.2) — el iframe de Maps se integra al tener el link exacto; mientras, bloque de dirección con CTA "Cómo llegar" a Google Maps por dirección.
+- **Datos:** `site.ts` — ciudad Uruapan (domicilio exacto PENDIENTE), teléfono `+52 443 402 4856` (`tel:`), WhatsApp. Horarios y link de Maps: PENDIENTE (brief §8.2) — el iframe de Maps y el enlace "Cómo llegar" se integran al tener el domicilio exacto.
 - **Estructura:** 2 columnas `lg:`: datos de contacto + **formulario** (§9.12); CTA final.
 - **Responsive:** 1 columna, formulario primero en móvil (es el trabajo del sitio).
 

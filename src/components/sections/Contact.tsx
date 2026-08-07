@@ -31,14 +31,16 @@ export function Contact() {
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
               <span>
                 {site.address}
-                <a
-                  href={site.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-2 font-medium text-link underline-offset-4 hover:text-link-hover hover:underline"
-                >
-                  Cómo llegar
-                </a>
+                {site.mapsUrl && (
+                  <a
+                    href={site.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-2 font-medium text-link underline-offset-4 hover:text-link-hover hover:underline"
+                  >
+                    Cómo llegar
+                  </a>
+                )}
               </span>
             </p>
             <p className="flex items-center gap-3 text-body text-text-body">

@@ -7,19 +7,16 @@ export const site = {
   shortName: 'L&P',
   tagline: 'Endodoncia · Odontología Integral',
   description:
-    'Consultorio dental en Morelia con especialidad certificada en endodoncia y odontología integral.',
+    'Consultorio dental en Uruapan con especialidad certificada en endodoncia y odontología integral.',
   phoneDisplay: '+52 443 402 4856',
   phoneHref: 'tel:+524434024856',
   whatsappNumber: '524434024856',
-  address: 'Combate de Acatlán No. 29, Col. Leandro Valle, Morelia, Michoacán, México',
-  // TODO: confirmar C.P. con el cliente (brief §8.2) — 58147 proviene del mismo domicilio en otro proyecto
-  postalCode: '58147',
-  // TODO: sustituir por el link exacto de Google Maps del negocio (brief §8.2)
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent(
-      'Combate de Acatlán 29, Leandro Valle, 58147 Morelia, Michoacán, México',
-    ),
+  // TODO: domicilio exacto pendiente — el consultorio está en Uruapan, Mich.
+  // (la dirección previa "Combate de Acatlán No. 29, Col. Leandro Valle,
+  // Morelia" era incorrecta; corregido 2026-08-06 por el usuario)
+  address: 'Uruapan, Michoacán, México',
+  postalCode: null as string | null, // TODO: C.P. al tener el domicilio exacto
+  mapsUrl: null as string | null, // TODO: link de Google Maps al tener el domicilio exacto
   // TODO: horarios de atención (brief §8.2)
   hours: null as string | null,
   // TODO: email de contacto, si se decide tenerlo (brief §8.3)

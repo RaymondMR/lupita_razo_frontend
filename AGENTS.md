@@ -4,7 +4,7 @@
 
 ## 1. Descripción del proyecto
 
-Frontend del sitio web de **Odontología Lupita & Pepe**, un consultorio dental de Morelia, Michoacán, México, con especialidad certificada en endodoncia y servicios de odontología integral (limpieza, diagnóstico, extracciones, estética dental, etc.).
+Frontend del sitio web de **Odontología Lupita & Pepe**, un consultorio dental de Uruapan, Michoacán, México, con especialidad certificada en endodoncia y servicios de odontología integral (limpieza, diagnóstico, extracciones, estética dental, etc.).
 
 **El documento rector del producto es `docs/PROJECT_BRIEF.md`** — léelo antes de tomar decisiones de diseño, contenido o arquitectura. Define el objetivo del sitio (que el visitante agende cita por WhatsApp o formulario en <1 minuto), la paleta, la tipografía, las secciones, los claims permitidos y las restricciones regulatorias (COFEPRIS / LFPDPPP).
 
