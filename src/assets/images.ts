@@ -8,7 +8,7 @@
  * - heroClinica:          Atikah Akhtar       — unsplash.com/photos/XJptUS8nbhs
  * - endodonciaMicroscopio: MM Dental          — pexels.com/photo/8176834
  * - tecnologiaRadiografia: cottonbro studio   — pexels.com/photo/6501862
- * - contactoConsulta:     Tima Miroshnichenko — pexels.com/photo/5355723
+ * - contactoConsulta:     SHVETS production   — pexels.com/photo/8413334
  */
 import heroClinica from './img/hero-clinica.webp'
 import endodonciaMicroscopio from './img/endodoncia-microscopio.webp'
@@ -22,6 +22,6 @@ export const photos = {
   endodonciaMicroscopio,
   /** Radiografía panorámica en monitor. */
   tecnologiaRadiografia,
-  /** Dentista explicando tratamiento a paciente en consulta. */
+  /** Dentista revisando a un paciente en el sillón dental. */
   contactoConsulta,
 } as const

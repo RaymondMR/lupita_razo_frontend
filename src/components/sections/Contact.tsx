@@ -23,7 +23,7 @@ export function Contact() {
           <div className="space-y-5">
             <img
               src={photos.contactoConsulta}
-              alt="Dentista sonriente explicando un tratamiento con un modelo dental a un paciente en consulta"
+              alt="Dentista con cubrebocas y gafas protectoras revisando a un paciente en el sillón dental"
               loading="lazy"
               className="aspect-video w-full rounded-card object-cover shadow-card"
             />
