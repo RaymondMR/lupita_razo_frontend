@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
 import { photos } from '../../assets/images'
@@ -24,6 +24,30 @@ export function Hero() {
   const [videoEnabled] = useState(
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
+  const textRef = useRef<HTMLDivElement>(null)
+  const logoRef = useRef<HTMLDivElement>(null)
+
+  // En desktop el logo es un cuadrado cuyo lado es la altura del bloque de
+  // textos (tagline → lead). CSS no puede derivar un ancho de una altura
+  // definida por contenido, así que el lado se sincroniza por JS.
+  // El breakpoint debe coincidir con `lg` de Tailwind (1024px).
+  useLayoutEffect(() => {
+    const text = textRef.current
+    const logo = logoRef.current
+    if (!text || !logo) return
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const sync = () => {
+      logo.style.width = desktop.matches ? `${text.offsetHeight}px` : ''
+    }
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(text)
+    desktop.addEventListener('change', sync)
+    return () => {
+      observer.disconnect()
+      desktop.removeEventListener('change', sync)
+    }
+  }, [])
 
   return (
     <section
@@ -54,27 +78,44 @@ export function Hero() {
       )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-r from-bg-page via-bg-page/85 to-bg-page/60"
+        className="absolute inset-0 bg-linear-to-r from-bg-page/80 via-bg-page/50 to-bg-page/25"
       />
       <div className="relative mx-auto max-w-content px-4 py-20 md:px-6 md:py-28">
-        <div className="max-w-2xl">
-          <p className="text-caption font-medium uppercase tracking-widest text-brand">
-            {site.tagline} — Uruapan, Mich.
-          </p>
-          <h1
-            id="hero-title"
-            className="mt-3 font-display text-display font-bold text-text-primary"
-          >
-            Endodoncia sin dolor.{' '}
-            <span className="font-editorial italic text-brand">
-              Salva tu diente natural.
-            </span>
-          </h1>
-          <p className="mt-4 max-w-prose text-lead text-text-body">
-            Especialistas certificados en tratamiento de conducto y odontología
-            integral. En tu primera valoración recibes diagnóstico y plan de
-            tratamiento con costos claros, sin compromiso.
-          </p>
+        <div className="max-w-2xl lg:max-w-4xl">
+          <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+            <div
+              ref={logoRef}
+              className="relative aspect-square w-full max-w-24 shrink-0 sm:max-w-28 lg:w-auto lg:max-w-none"
+            >
+              <img
+                src="/Logo.jpg"
+                alt={site.name}
+                width={1024}
+                height={1024}
+                className="absolute inset-0 h-full w-full border-2 border-white/50 object-cover shadow-lg"
+              />
+            </div>
+            <div ref={textRef}>
+              <p className="text-caption font-medium uppercase tracking-widest text-brand">
+                {site.tagline} — Uruapan, Mich.
+              </p>
+              <h1
+                id="hero-title"
+                className="mt-3 font-display text-display font-bold text-text-primary"
+              >
+                Endodoncia sin dolor.{' '}
+                <span className="font-editorial italic text-brand">
+                  Salva tu diente natural.
+                </span>
+              </h1>
+              <p className="mt-4 max-w-prose text-lead text-text-body">
+                Especialistas certificados en tratamiento de conducto y
+                odontología integral. En tu primera valoración recibes
+                diagnóstico y plan de tratamiento con costos claros, sin
+                compromiso.
+              </p>
+            </div>
+          </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <AnchorLink id="contacto" className={buttonClasses('primary')}>
               Agenda tu valoración

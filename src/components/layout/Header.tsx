@@ -28,7 +28,7 @@ export function Header() {
             alt=""
             className="h-9 w-9 rounded-full border border-white/40 object-cover"
           />
-          <span className="font-display text-body font-semibold tracking-tight">
+          <span className="font-display text-[1.5rem] font-semibold tracking-tight">
             {site.name}
           </span>
         </Link>

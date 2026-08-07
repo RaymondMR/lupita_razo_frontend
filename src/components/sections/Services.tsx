@@ -5,9 +5,10 @@ import { Reveal } from '../ui/Reveal'
 import { ServiceCard } from './ServiceCard'
 
 /**
- * Grid de servicios (DESIGN_SPEC §9.4): las 7 cards + tile de imagen de
- * endodoncia a doble ancho (la imagen enlaza a la sección de la especialidad).
- * Desktop 3 columnas: tile (2 slots) + 7 cards = 3 filas completas.
+ * Grid de servicios (DESIGN_SPEC §9.4): tile de imagen de endodoncia (la
+ * imagen enlaza a la sección de la especialidad) + 8 cards de servicio.
+ * Desktop 3 columnas: 9 slots = 3 filas completas; en tablet (2 columnas)
+ * el tile abarca todo el ancho y las cards hacen 4 filas de 2.
  */
 export function Services() {
   return (
@@ -31,11 +32,11 @@ export function Services() {
           De la limpieza de rutina a la endodoncia de especialidad.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Reveal className="md:col-span-2">
+          <Reveal className="md:col-span-2 lg:col-span-1">
             <figure className="relative h-full overflow-hidden rounded-card border border-border shadow-card">
               <img
                 src={photos.serviciosEndodoncia}
-                alt="Endodoncista preparando el microscopio quirúrgico para un tratamiento de conducto"
+                alt="Limas endodóncicas codificadas por color e instrumental para tratamiento de conducto"
                 loading="lazy"
                 className="aspect-[16/9] h-full w-full object-cover md:aspect-auto"
               />

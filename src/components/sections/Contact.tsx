@@ -1,13 +1,14 @@
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
-import { photos } from '../../assets/images'
 import { buttonClasses } from '../ui/button'
 import { ContactForm } from './ContactForm'
 
 /**
- * Ubicación y contacto (DESIGN_SPEC §9.11): datos directos + WhatsApp
- * (canal primario) + ContactForm (canal secundario, primero en móvil).
+ * Ubicación y contacto (DESIGN_SPEC §9.11): mapa interactivo de Google Maps
+ * con el pin de la ubicación (se puede arrastrar/hacer zoom; la pastilla
+ * "Abrir en Google Maps" abre Maps en pestaña nueva) + datos directos +
+ * WhatsApp (canal primario) + ContactForm (canal secundario, primero en móvil).
  */
 export function Contact() {
   return (
@@ -21,12 +22,27 @@ export function Contact() {
         </h2>
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
           <div className="space-y-5">
-            <img
-              src={photos.contactoConsulta}
-              alt="Dentista con cubrebocas y gafas protectoras revisando a un paciente en el sillón dental"
-              loading="lazy"
-              className="aspect-video w-full rounded-card object-cover shadow-card"
-            />
+            {site.mapsUrl && site.mapsEmbedUrl && (
+              <div className="relative aspect-video w-full overflow-hidden rounded-card border border-border shadow-card">
+                <iframe
+                  title={`Mapa con la ubicación del consultorio: ${site.address}`}
+                  src={site.mapsEmbedUrl}
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full w-full border-0"
+                />
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-pill bg-bg-card/95 px-3 py-1.5 text-caption font-medium text-link shadow-card transition-colors hover:text-link-hover"
+                >
+                  Abrir en Google Maps
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            )}
             <p className="flex items-start gap-3 text-body text-text-body">
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
               <span>

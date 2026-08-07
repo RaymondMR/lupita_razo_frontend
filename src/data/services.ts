@@ -1,7 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
 import {
+  Braces,
+  HeartPulse,
   Layers,
-  Microscope,
   ScanLine,
   Siren,
   Smile,
@@ -23,7 +24,14 @@ export const services: Service[] = [
     name: 'Endodoncia',
     benefit:
       'Salva tu diente natural y despídete del dolor, con precisión de especialista certificado.',
-    icon: Microscope,
+    icon: HeartPulse,
+  },
+  {
+    id: 'ortodoncia',
+    name: 'Ortodoncia',
+    benefit:
+      'Alinea tu sonrisa con brackets, paso a paso y con seguimiento cercano.',
+    icon: Braces,
   },
   {
     id: 'limpieza',

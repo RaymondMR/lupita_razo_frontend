@@ -7,7 +7,9 @@ const B2B_MESSAGE =
   'Hola, soy dentista y quiero referir un paciente para tratamiento de endodoncia.'
 
 const HIGHLIGHTS = [
-  'Trabajamos con microscopio: vemos lo que a simple vista no se ve.',
+  // TODO: reinstalar 'Trabajamos con microscopio: vemos lo que a simple vista
+  // no se ve.' cuando el consultorio cuente con microscopio (retirado
+  // 2026-08-07 porque aún no lo tienen).
   'Tratamiento sin dolor, con anestesia y técnica especializada.',
   'El objetivo siempre es conservar tu pieza natural.',
 ] as const
@@ -72,8 +74,8 @@ export function Endodontics() {
         </div>
 
         <img
-          src={photos.endodonciaMicroscopio}
-          alt="Endodoncista realizando un tratamiento de conducto con microscopio dental"
+          src={photos.endodonciaTratamiento}
+          alt="Endodoncista realizando un tratamiento de conducto a una paciente"
           loading="lazy"
           className="aspect-[3/4] max-h-[560px] w-full rounded-card object-cover shadow-card"
         />

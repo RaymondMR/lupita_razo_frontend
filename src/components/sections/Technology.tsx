@@ -1,13 +1,12 @@
-import { Microscope, RotateCw, ScanLine } from 'lucide-react'
+import { RotateCw, ScanLine } from 'lucide-react'
 import { photos } from '../../assets/images'
 import { Reveal } from '../ui/Reveal'
 
+// TODO: reinstalar la card de Microscopio (icono Microscope de lucide) cuando
+// el consultorio cuente con uno — retirada 2026-08-07 porque aún no lo tienen.
+// Texto original: 'Vemos detalles que a simple vista no se ven: tratamos solo
+// lo necesario.'
 const TECH = [
-  {
-    icon: Microscope,
-    name: 'Microscopio',
-    benefit: 'Vemos detalles que a simple vista no se ven: tratamos solo lo necesario.',
-  },
   {
     icon: ScanLine,
     name: 'Radiografía digital',
@@ -44,7 +43,7 @@ export function Technology() {
           loading="lazy"
           className="mt-8 aspect-[16/7] w-full rounded-card object-cover shadow-card"
         />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           {TECH.map((item, i) => (
             <Reveal key={item.name} delay={i * 60}>
               <article className="h-full rounded-card border border-border bg-bg-card p-6 shadow-card">
