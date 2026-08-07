@@ -34,7 +34,7 @@ export function Endodontics() {
             id="endodoncia-title"
             className="mt-2 font-display text-h2 font-semibold text-text-primary"
           >
-            Endodoncia: salva tu diente natural
+            Endodoncia: mereces sonreír
           </h2>
           <p className="mt-4 max-w-prose text-lead text-text-body">
             Un tratamiento de conducto a tiempo evita la extracción. Como

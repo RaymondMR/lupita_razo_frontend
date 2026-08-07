@@ -4,7 +4,7 @@
  */
 export const site = {
   name: 'SR-Odontología General',
-  shortName: 'L&P',
+  shortName: 'SR',
   tagline: 'Endodoncia · Ortodoncia . Odontología Integral',
   description:
     'Consultorio dental en Uruapan con especialidades certificadas en endodoncia, ortodoncia y odontología integral.',

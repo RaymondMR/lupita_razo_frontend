@@ -105,7 +105,7 @@ export function Hero() {
               >
                 Endodoncia sin dolor.{' '}
                 <span className="font-editorial italic text-brand">
-                  Salva tu diente natural.
+                  Mereces sonreír.
                 </span>
               </h1>
               <p className="mt-4 max-w-prose text-lead text-text-body">

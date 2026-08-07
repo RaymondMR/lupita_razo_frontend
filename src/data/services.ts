@@ -23,7 +23,7 @@ export const services: Service[] = [
     id: 'endodoncia',
     name: 'Endodoncia',
     benefit:
-      'Salva tu diente natural y despídete del dolor, con precisión de especialista certificado.',
+      'Mereces sonreír: conserva tu diente natural y despídete del dolor.',
     icon: HeartPulse,
   },
   {

@@ -10,7 +10,7 @@ export interface Symptom {
   whatsappMessage: string
 }
 
-const ATTR = 'Hola, vengo de la página web de Odontología Lupita & Pepe.'
+const ATTR = 'Hola, vengo de la página web.'
 
 export const symptoms: Symptom[] = [
   {

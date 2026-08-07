@@ -1,7 +1,7 @@
 import type { Service } from '../../data/services'
 import { whatsAppUrl } from '../../lib/whatsapp'
 
-const ATTR = 'Hola, vengo de la página web de Odontología Lupita & Pepe.'
+const ATTR = 'Hola, vengo de la página web.'
 
 /**
  * Card de servicio (DESIGN_SPEC §10): icono teal + nombre + beneficio en

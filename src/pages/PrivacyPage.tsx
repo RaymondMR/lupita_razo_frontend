@@ -11,7 +11,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta'
 export default function PrivacyPage() {
   useDocumentMeta(
     `Aviso de Privacidad — ${site.name}`,
-    'Aviso de privacidad de Odontología Lupita & Pepe: qué datos recabamos, con qué finalidad y cómo ejercer tus derechos ARCO.',
+    'Aviso de privacidad: qué datos recabamos, con qué finalidad y cómo ejercer tus derechos ARCO.',
   )
   return (
     <article className="mx-auto max-w-prose px-4 py-14 md:px-6 md:py-20">
