@@ -21,17 +21,17 @@ export function TrustBar() {
         )}
       >
         <div>
-          <p className="font-display text-h1 font-bold text-brand">
+          <p className="mx-auto font-display text-h1 font-bold text-brand">
             <span ref={observe}>{value}</span> años
           </p>
-          <p className="mt-1 text-body text-text-body">de experiencia comprobada</p>
+          <p className="mx-auto mt-1 text-body text-text-body">de experiencia comprobada</p>
         </div>
         {cert && (
           <div>
-            <p className="font-display text-h1 font-bold text-brand">
+            <p className="mx-auto font-display text-h1 font-bold text-brand">
               No. {cert.number}
             </p>
-            <p className="mt-1 text-body text-text-body">
+            <p className="mx-auto mt-1 text-body text-text-body">
               Certificación del {cert.issuer}
             </p>
           </div>
