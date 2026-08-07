@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta'
  * Resources/aviso-privacidad.html con los 5 cambios del brief §3:
  * responsable, contacto ARCO por WhatsApp, cláusula de datos sensibles de
  * salud, finalidades y datos recabados por el sitio.
- * TODO: confirmar C.P. (brief §8.2) y revisión legal final del texto.
+ * Domicilio y C.P. confirmados 2026-08-07. TODO: revisión legal final del texto.
  */
 export default function PrivacyPage() {
   useDocumentMeta(

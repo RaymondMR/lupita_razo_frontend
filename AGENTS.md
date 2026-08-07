@@ -10,7 +10,7 @@ Frontend del sitio web de **Odontología Lupita & Pepe**, un consultorio dental 
 
 **Modalidad confirmada: A — sin backend** (sitio estático; agendamiento vía WhatsApp `wa.me/524434024856` + formulario con servicio externo). Ver §5.
 
-**Estado actual: adopción del Frontend Master Plan en curso.** Gates 0 (git), 1 (brief) y 3 (scaffold) cerrados el 2026-08-06. El código de aplicación es todavía la plantilla `react-ts` de Vite generada por Visual Studio (`src/App.tsx`, `src/App.css`, `src/index.css` e `index.html` son el demo por defecto). El sitio real descrito en el brief aún no se ha implementado; el siguiente paso es la Fase 2 (dirección de diseño + `docs/DESIGN_SPEC.md` + tokens `@theme`).
+**Estado actual: sitio implementado.** El demo de Vite ya fue reemplazado. `src/App.tsx` monta el router (`/`, `/aviso-privacidad`, 404) con `Header`/`Footer`, y `src/pages/HomePage.tsx` compone las 11 secciones del brief en orden: Hero → TrustBar → Symptoms → Services → Endodontics → Technology → Team → Testimonials → Payment → Faq → Contact, más el botón flotante de WhatsApp. La dirección de diseño está formalizada en `docs/DESIGN_SPEC.md` y los tokens de tema viven en `@theme` dentro de `src/index.css`.
 
 ## 2. Stack tecnológico
 
@@ -19,7 +19,7 @@ Frontend del sitio web de **Odontología Lupita & Pepe**, un consultorio dental 
 - **ESLint 10** con flat config (`eslint.config.js`): `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`.
 - `clsx` + `tailwind-merge` → utilidad `cn()` en `src/lib/utils.ts`.
 - **Node 22** fijado en `.nvmrc` (el sistema puede tener otra versión; el build de Cloudflare Pages usa la del `.nvmrc`).
-- Integración con **Visual Studio**: proyecto `.esproj` (`rmreactjs_ts_tailwindcss.esproj`) dentro de la solución `Lupita_Razo_Frontend.slnx`; el comando de inicio es `npm run dev`. Depuración en Edge/Chrome configurada en `.vscode/launch.json`.
+- Integración con **Visual Studio**: proyecto `.esproj` (`Lupita_Razo_Frontend.esproj`) dentro de la solución `Lupita_Razo_Frontend.slnx`; el comando de inicio es `npm run dev`. Depuración en Edge/Chrome configurada en `.vscode/launch.json`.
 - Este proyecto sigue el **Frontend Master Plan** (`__aaResources/Development and Deployment/Frontend Design/Frontend_Master-Plan/`); el avance por fases se registra en el `STATE.md` de ese directorio.
 
 ## 3. Comandos
@@ -28,35 +28,55 @@ Frontend del sitio web de **Odontología Lupita & Pepe**, un consultorio dental 
 npm run dev       # servidor de desarrollo Vite en el puerto 7914
 npm run build     # tsc -b && vite build  → salida en dist/
 npm run lint      # eslint .
+npm test          # vitest run
 npm run preview   # sirve el build de producción localmente
 ```
 
 Puerta de calidad antes de cada push (reproduce CI en limpio):
 
 ```bash
-rm -rf node_modules && npm ci && npm run build && npm run lint
+rm -rf node_modules && npm ci && npm run build && npm run lint && npm test
 ```
-
-No hay script de pruebas (ver §8).
 
 ## 4. Estructura del código
 
 ```
 src/
 ├── main.tsx                  # entrada; monta <App /> en StrictMode
-├── App.tsx                   # componente raíz (todavía el demo de la plantilla)
-├── index.css / App.css       # estilos globales de la plantilla + @import "tailwindcss"
+├── App.tsx                   # router (BrowserRouter) + layout Header/Footer + skip-link
+├── index.css                 # @import "tailwindcss" + tokens de tema en @theme
+├── pages/
+│   ├── HomePage.tsx          # landing single-page; compone las 11 secciones
+│   ├── PrivacyPage.tsx       # /aviso-privacidad
+│   └── NotFoundPage.tsx      # 404
+├── components/
+│   ├── layout/               # Header, Footer, ThemeToggle, WhatsAppFloat
+│   ├── sections/             # Hero, TrustBar, Symptoms, Services (+ServiceCard), Endodontics,
+│   │                         # Technology, Team, Testimonials, Payment, Faq, Contact (+ContactForm)
+│   └── ui/                   # AnchorLink, Accordion, Reveal, CertificationSeal, button.ts
+├── data/                     # contenido editable: site, services, team, testimonials, faq, symptoms
 ├── lib/
-│   └── utils.ts              # cn() = clsx + tailwind-merge
-└── assets/                   # imágenes estáticas (hero.png, logos SVG)
+│   ├── utils.ts              # cn() = clsx + tailwind-merge
+│   ├── scroll.ts             # scrollToId() para anclas
+│   ├── whatsapp.ts           # construcción del enlace wa.me con mensaje prellenado
+│   ├── contact-form.ts       # validación del formulario (+ contact-form.test.ts)
+│   ├── useCountUp.ts         # animación de contadores
+│   └── useDocumentMeta.ts    # title/meta por ruta
+└── assets/
+    ├── images.ts             # índice tipado de imágenes
+    └── img/                  # *.webp optimizadas
 
 docs/
-└── PROJECT_BRIEF.md          # ★ especificación completa del producto (diseño, copy, legal)
+├── PROJECT_BRIEF.md          # ★ especificación del producto (diseño, copy, legal)
+└── DESIGN_SPEC.md            # dirección de diseño y tokens
 
 public/
-├── favicon.svg, icons.svg
+├── favicon.svg, og-cover.png # icono y portada Open Graph (1200×630, con el logo real)
+├── Logo.jpg                  # logo real del consultorio (Header y og-cover)
+├── robots.txt, sitemap.xml   # SEO — contienen el dominio público (ver §9)
+├── videos/hero-clinica.mp4   # vídeo de fondo del Hero
 ├── _redirects                # SPA fallback para Cloudflare Pages (/* → /index.html 200)
-└── web.config                # rewrite SPA → /index.html para IIS (alternativa no usada en modalidad A)
+└── web.config                # rewrite SPA → /index.html para IIS (no usado en modalidad A)
 
 Resources/
 └── aviso-privacidad.html     # plantilla LFPDPPP a adaptar (viene de otro proyecto)
@@ -66,6 +86,8 @@ Resources/
 ```
 
 Archivos de apoyo en raíz: `Initial_Prompt.txt` (encargo original del cliente), `Pendientes.txt`, `git_Initialize.txt` (comandos iniciales de git), `CHANGELOG.md` (cómo Visual Studio generó el proyecto), `.nvmrc` (Node 22), `.env.example` (plantilla de variables `VITE_*` públicas).
+
+> **Nota para proyectos generados desde la plantilla `dotnet new rmr-clinica-dental-frontend`:** `.skills/`, `CHANGELOG.md`, `Initial_Prompt.txt`, `Pendientes.txt`, `git_Initialize.txt` y `Resources/aviso-privacidad.html` se excluyen del paquete, así que no existirán en un proyecto recién generado. El aviso de privacidad se excluye porque contenía el domicilio del autor de la plantilla, no el del cliente; la página real vive en `src/pages/PrivacyPage.tsx`, que sí se incluye y se alimenta de `src/data/site.ts`.
 
 ## 5. Modalidad A confirmada — sin backend
 
@@ -80,7 +102,7 @@ El antiguo scaffolding de autenticación JWT (`src/contexts/`, `src/services/`, 
 1. **El proyecto vive dentro de Dropbox.** La sincronización corruptió el índice de git una vez (`unknown index entry format`); se reparó reconstruyendo el índice (`rm .git/index && git reset`). `.git`, `node_modules` y `dist` tienen el stream NTFS `com.dropbox.ignored=1` para que Dropbox no los sincronice. **Regla:** ante cualquier `EPERM` o índice corrupto, pausar Dropbox primero; si se recrea `node_modules` o `dist` en otra máquina, reaplicar la exclusión.
 2. **`npm ci` es la vía de instalación** (lockfile sincronizado el 2026-08-06). Verificado en limpio: `rm -rf node_modules && npm ci && npm run build` pasa.
 3. `npm audit` reporta 4 vulnerabilidades (1 baja, 3 altas) en dependencias de desarrollo — revisar con `npm audit` antes del deploy; no bloquean el build.
-4. Rama de trabajo: **`master`** (se mantiene por decisión del usuario aunque el estándar del Master Plan es `main`). Remoto: `https://github.com/RaymondMR/Lupita_Razo_Frontend.git`.
+4. Rama de trabajo: **`master`** (se mantiene por decisión del usuario aunque el estándar del Master Plan es `main`). Remoto: `<TU_REPO_GIT>` — consúltalo con `git remote -v`.
 
 ## 7. Convenciones de desarrollo
 
@@ -97,19 +119,20 @@ Las convenciones de diseño e ingeniería están formalizadas en `.skills/React_
 
 ## 8. Pruebas
 
-**No hay pruebas configuradas.** El `.esproj` declara `Vitest` como framework de pruebas, pero no existe ningún archivo de test ni configuración. Política del Master Plan para modalidad A: **Vitest opcional**. La única puerta de calidad actual es:
+**Vitest configurado y en verde.** `package.json` declara `"test": "vitest run"` y el `.esproj` ya predeclaraba `Vitest` como framework (`JavaScriptTestRoot = src\`). Cobertura actual: `src/lib/contact-form.test.ts`, 13 casos sobre la validación del formulario de contacto. Puerta de calidad:
 
 ```bash
-npm run lint && npm run build
+npm run lint && npm run build && npm test
 ```
 
-Si agregas pruebas, Vitest es la opción ya predeclarada en el proyecto.
+Los componentes todavía no tienen pruebas de render. Si añades alguna, mantén el patrón de colocación actual: `*.test.ts` junto al módulo que prueba.
 
 ## 9. Despliegue
 
 - **Build**: `npm run build` → `dist/` (carpeta ignorada por git; el `.esproj` la define como `BuildOutputFolder`).
-- **Destino planeado** (según brief §5): Cloudflare Pages, empezando en `lupita-razo-dental.pages.dev` hasta conectar dominio propio. Framework preset = `None`, build command `npm run build`, output `dist`, Node 22 (`.nvmrc` ya en el repo). `public/_redirects` ya provee el SPA fallback.
-- Repositorio GitHub privado (`https://github.com/RaymondMR/Lupita_Razo_Frontend.git`, rama `master`).
+- **Destino** (según brief §5): Cloudflare Pages, con dominio propio **`https://sr-odontologia.com`** (confirmado y aplicado 2026-08-07). Framework preset = `None`, build command `npm run build`, output `dist`, Node 22 (`.nvmrc` ya en el repo). `public/_redirects` ya provee el SPA fallback.
+- **El dominio está incrustado** en `index.html` (canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD), `public/robots.txt`, `public/sitemap.xml` y `.env.example`. Al cambiar de dominio hay que actualizar los cuatro. En la plantilla `dotnet new` esto está parametrizado como `--siteDomain <dominio>`.
+- Repositorio GitHub privado (`<TU_REPO_GIT>`, rama `master`).
 - `public/web.config` queda como alternativa para **IIS** solo si algún día el sitio se despliega junto a un backend ASP.NET; en modalidad A/Cloudflare no se usa.
 
 ## 10. Variables de entorno y seguridad

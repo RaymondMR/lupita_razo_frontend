@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: actualizar URLs al dominio propio cuando se conecte (brief §8.7) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lupita-razo-frontend.pages.dev/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <loc>https://sr-odontologia.com/</loc>
+    <lastmod>2026-08-07</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lupita-razo-frontend.pages.dev/aviso-privacidad</loc>
-    <lastmod>2026-08-06</lastmod>
+    <loc>https://sr-odontologia.com/aviso-privacidad</loc>
+    <lastmod>2026-08-07</lastmod>
     <priority>0.2</priority>
   </url>
 </urlset>

@@ -23,12 +23,11 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-brand text-white shadow-card">
       <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 md:px-6">
         <Link to="/" className="flex items-center gap-2.5" aria-label={site.name}>
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 font-display text-caption font-bold"
-          >
-            {site.shortName}
-          </span>
+          <img
+            src="/Logo.jpg"
+            alt=""
+            className="h-9 w-9 rounded-full border border-white/40 object-cover"
+          />
           <span className="font-display text-body font-semibold tracking-tight">
             {site.name}
           </span>

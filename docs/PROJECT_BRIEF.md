@@ -8,7 +8,7 @@
 
 - **Autor:** `RaymondMR` (GitHub: `github.com/RaymondMR`).
 - **Licencia:** `Privada — sin archivo LICENSE` (repo privado; sin LICENSE rige "todos los derechos reservados").
-- **Dominio base:** `lupita-razo-dental.pages.dev` hasta conectar dominio propio (ver §5).
+- **Dominio base ✅ CONFIRMADO (2026-08-07):** `https://sr-odontologia.com` (dominio propio; ver §5).
 
 ## 1. Datos del proyecto
 
@@ -60,7 +60,7 @@
   - **Logo provisional (✅ propuesta):** wordmark SVG generado en Fase 2 — monograma "L&P" dentro de un círculo teal + texto "Odontología Lupita & Pepe" en Montserrat (variante secundaria con descriptor "Endodoncia · Odontología Integral"). Sin bitmap, escalable, reemplazable por el logo real sin tocar layout.
   - **Fotos provisionales (✅ propuesta):** banco de imágenes libre (Unsplash/Pexels) con estas búsquedas: `dental clinic interior modern`, `dentist microscope`, `dental equipment close up`, `dentist patient smiling consultation`, `dental xray`, `dentist portrait professional`. Criterios: tonos cálidos coherentes con la paleta (evitar azul clínico frío), personas reales sonriendo con naturalidad, nada de stock de "sonrisa con fondo blanco" genérico (marcador #1 de sitio barato). Toda imagen provisional se documenta en el código con `<!-- TODO: reemplazar con foto real del consultorio -->` y se centraliza en un archivo de assets para sustitución en una sola pasada.
   - **Testimonios provisionales:** iniciales en avatar generado (sin fotos de personas falsas) + texto marcado como ejemplo hasta tener reseñas reales de Google.
-- **Datos de contacto y legales (✅ CONFIRMADOS salvo lo indicado):** WhatsApp/teléfono `+52 443 402 4856` (`wa.me/524434024856`) · ciudad: **Uruapan, Michoacán** ✅ (corregido 2026-08-06 — la dirección previa "Combate de Acatlán No. 29, Col. Leandro Valle, Morelia" era incorrecta) · `PENDIENTE`: **domicilio exacto** (calle, número, colonia, C.P.), email, horarios, link exacto de Google Maps, redes sociales (URLs). **Legales ✅:** se adapta el aviso de privacidad de `Resources/aviso-privacidad.html` (plantilla LFPDPPP ya usada en otro proyecto) con estos cambios: (1) responsable = **Odontología Lupita & Pepe**, con domicilio en Uruapan (el exacto se agrega al confirmarse); (2) contacto ARCO = WhatsApp `+52 443 402 4856`; (3) **agregar cláusula de datos personales sensibles** — un consultorio dental trata datos de salud, que la LFPDPPP clasifica como sensibles y exigen consentimiento expreso del titular (el aviso original no los contempla: declarar que los datos de salud solo se recaban en consulta/expediente clínico, nunca a través del sitio web); (4) finalidades = agendar y confirmar citas, atender solicitudes de información, elaborar presupuestos e integrar el expediente clínico; (5) datos recabados por el sitio = nombre, teléfono, correo y la descripción del padecimiento que el visitante decida compartir.
+- **Datos de contacto y legales (✅ CONFIRMADOS salvo lo indicado):** WhatsApp/teléfono `+52 443 402 4856` (`wa.me/524434024856`) · ciudad: **Uruapan, Michoacán** ✅ (confirmada 2026-08-06) · **domicilio exacto ✅ (2026-08-07):** Perú 1357, Los Ángeles, consultorio 7, Uruapan, Michoacán, C.P. 60160 · **redes sociales ✅ (2026-08-07):** Facebook `facebook.com/profile.php?id=100092022921210` e Instagram `@sr.odontologiageneral` · `PENDIENTE`: email, horarios (el link de Google Maps se generó como búsqueda del domicilio; sustituir por el link de ficha de Google Business si se crea). **Legales ✅:** se adapta el aviso de privacidad de `Resources/aviso-privacidad.html` (plantilla LFPDPPP ya usada en otro proyecto) con estos cambios: (1) responsable = **Odontología Lupita & Pepe**, con domicilio en Uruapan (el exacto se agrega al confirmarse); (2) contacto ARCO = WhatsApp `+52 443 402 4856`; (3) **agregar cláusula de datos personales sensibles** — un consultorio dental trata datos de salud, que la LFPDPPP clasifica como sensibles y exigen consentimiento expreso del titular (el aviso original no los contempla: declarar que los datos de salud solo se recaban en consulta/expediente clínico, nunca a través del sitio web); (4) finalidades = agendar y confirmar citas, atender solicitudes de información, elaborar presupuestos e integrar el expediente clínico; (5) datos recabados por el sitio = nombre, teléfono, correo y la descripción del padecimiento que el visitante decida compartir.
 - **Destino del formulario de contacto (modalidad A) (✅ CONFIRMADO):** `híbrido — WhatsApp como canal primario: botón flotante + enlaces https://wa.me/524434024856?text=... con mensaje prellenado de atribución ("Hola, vengo de la página web de Odontología Lupita & Pepe, quiero agendar una cita" — patrón Rocío Leyva, permite medir conversión) + formulario con servicio externo (Web3Forms o Formspree) como canal secundario para quien prefiera escribir.` Dato bloqueante resuelto ✅ (WhatsApp `+52 443 402 4856`).
 
 ## 4. Solo modalidad B
@@ -70,7 +70,7 @@
 ## 5. Despliegue
 
 - **Repo GitHub privado:** `Se crea en la Fase 0/3` (rama de producción `main`).
-- **Dominio:** `*.pages.dev por ahora` — **PENDIENTE:** preguntar al cliente si ya tiene dominio propio (sugerencias si no: `odontologialupitaypepe.com` o `lupitaypepedental.mx`).
+- **Dominio ✅ CONFIRMADO (2026-08-07):** `https://sr-odontologia.com` (dominio propio del cliente; ya aplicado en `index.html`, `robots.txt`, `sitemap.xml` y `.env.example`).
 - **Variables `VITE_*` conocidas:** `VITE_APP_NAME`, `VITE_APP_URL` (nunca secretos — STACK §7).
 
 ## 6. Restricciones y notas
@@ -147,14 +147,14 @@
 
 ## 8. Cuestiones PENDIENTES de confirmar (resumen para el cliente)
 
-> Resueltas en la última revisión ✅: nombre comercial (Odontología Lupita & Pepe), **ciudad (Uruapan, Mich. — corregido 2026-08-06; la dirección de Morelia era incorrecta)**, WhatsApp (+52 443 402 4856), claim de 5 años de experiencia, política de pagos (se aclara en la primera entrevista) y aviso de privacidad (se adapta el de `Resources/aviso-privacidad.html`, agregando cláusula de datos sensibles de salud). ⚠️ **Cédulas profesionales y número de la Certificación CME volvieron a PENDIENTE** (2026-08-06): ambos eran provisionales inventados y se retiraron del sitio; no republicar hasta recibir los reales.
+> Resueltas en la última revisión ✅: nombre comercial (Odontología Lupita & Pepe), **ciudad (Uruapan, Mich. — corregido 2026-08-06; la dirección de Morelia era incorrecta)**, WhatsApp (+52 443 402 4856), claim de 5 años de experiencia, política de pagos (se aclara en la primera entrevista) y aviso de privacidad (se adapta el de `Resources/aviso-privacidad.html`, agregando cláusula de datos sensibles de salud). Resueltas el 2026-08-07 ✅: **dominio propio** (`sr-odontologia.com`), **domicilio exacto** (Perú 1357, Los Ángeles, consultorio 7, Uruapan, C.P. 60160), **redes sociales** (Facebook e Instagram) y **logo real** (`public/Logo.jpg`). ⚠️ **Cédulas profesionales y número de la Certificación CME volvieron a PENDIENTE** (2026-08-06): ambos eran provisionales inventados y se retiraron del sitio; no republicar hasta recibir los reales.
 
 1. **Equipo:** nombre completo y rol de cada doctor (¿Lupita = endodoncia? ¿Pepe = odontología general?), una frase personal de cada uno para la sección "Conoce al equipo", y **sus cédulas profesionales reales** (las provisionales se retiraron del sitio el 2026-08-06).
-2. **Domicilio exacto (calle, número, colonia, C.P.) de Uruapan, horarios** y link exacto de Google Maps (para SEO local y el mapa embebido).
-3. **Email** de contacto (si no habrá, el formulario secundario va solo a WhatsApp) y **redes sociales** (URLs).
+2. ~~**Domicilio exacto**~~ ✅ (2026-08-07: Perú 1357, Los Ángeles, consultorio 7, Uruapan, C.P. 60160 — el link de Maps es búsqueda del domicilio; falta la ficha de Google Business si se crea). Sigue pendiente: **horarios**.
+3. **Email** de contacto (si no habrá, el formulario secundario va solo a WhatsApp). ~~**Redes sociales**~~ ✅ (2026-08-07: Facebook `profile.php?id=100092022921210`, Instagram `@sr.odontologiageneral`).
 4. **Primera valoración/entrevista:** ¿tiene costo? ¿qué incluye? (define el copy del CTA principal: "Agenda tu valoración" vs. "Agenda tu cita").
 5. **Reseñas:** ¿existe perfil de Google Business con reseñas para embeber/citar?
 6. **Claims opcionales:** número real de la **Certificación del Consejo Mexicano de Endodoncia** (prioritario — reinstala el sello y la barra de confianza completa), número de endodoncias/pacientes atendidos y tasa de éxito, si se desean publicar.
-7. **Dominio:** ¿tiene dominio propio o se usa `*.pages.dev` de inicio?
+7. ~~**Dominio**~~ ✅ (2026-08-07: dominio propio `sr-odontologia.com`).
 8. **Paleta/tipografía:** ¿se aprueban las propuestas del §2 o el cliente traerá manual de marca?
-9. **Fotos/logo reales:** fecha estimada de entrega (mientras tanto rigen los provisionales del §3).
+9. **Fotos reales:** fecha estimada de entrega (mientras tanto rigen las provisionales del §3). ~~**Logo**~~ ✅ (2026-08-07: `public/Logo.jpg` — ya en el Header y en la portada Open Graph).
