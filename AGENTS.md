@@ -71,7 +71,7 @@ docs/
 └── DESIGN_SPEC.md            # dirección de diseño y tokens
 
 public/
-├── favicon.ico, og-cover.png # icono y portada Open Graph (1200×630, con el logo real)
+├── favicon.ico, og-cover-v2.png # icono y portada Open Graph (1200×630; el -vN se incrementa al cambiarla para romper la caché de WhatsApp)
 ├── Logo.jpg                  # logo real del consultorio (Header y og-cover)
 ├── robots.txt, sitemap.xml   # SEO — contienen el dominio público (ver §9)
 ├── videos/hero-clinica.mp4   # vídeo de fondo del Hero
