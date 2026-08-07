@@ -85,9 +85,11 @@ export function Footer() {
                 Aviso de privacidad
               </Link>
             </li>
-            <li className="text-caption text-white/80">
-              Céd. Prof. {site.cedulas.join(' · ')}
-            </li>
+            {site.cedulas.length > 0 && (
+              <li className="text-caption text-white/80">
+                Céd. Prof. {site.cedulas.join(' · ')}
+              </li>
+            )}
             <li className="text-caption text-white/80">
               Certificación {site.certification.issuer} No. {site.certification.number}
             </li>

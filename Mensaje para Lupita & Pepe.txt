@@ -1,0 +1,9 @@
+Hola Lupita & Pepe:
+Les envío una primera prueba del sitio web, obviamente como es la primera prueba se requieren los datos reales de ustedes
+Se requiere el logo real de ustedes, los colores
+También se requieren datos reales como domicilio y ubicación del consultorio para que salga un recuadro de Google Maps, con su ubicacion real
+Se requieren sus cédulas profesionales
+
+El dominio que tiene ahorita: https://lupita-razo-frontend.pages.dev/ es provisional en lo que se compra el dominio en Cloudflare.com. Pueden ingresar a la página de Cloudflare para dominios y comprar al que ustedes les agrade. No sé, por ejemplo: lpdentistas.com, un nombre corto y comercial, y si tienen dudas, nada más me envían sugerencias y yo les busco uno.
+
+Revísenla con calma, para ver qué partes/textos agregamos o quitamos, igualmente si tienen oportunidad de venir y aquí la terminamos y pulimos juntos, ya nada más para ponerla al público, de hecho ahorita así como está, es pública, solo que tiene esta dirección url: https://lupita-razo-frontend.pages.dev/, que por lo pronto solo yo y ustedes sabemos de esa direccion

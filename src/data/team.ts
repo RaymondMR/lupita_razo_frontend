@@ -8,7 +8,8 @@ export interface TeamMember {
   id: string
   displayName: string
   role: string
-  cedula: string
+  /** TODO: cédula REAL pendiente (los números previos eran provisionales). */
+  cedula: string | null
   /** Muestra el mini-sello de certificación CME. */
   certified: boolean
   quote: string
@@ -19,7 +20,7 @@ export const team: TeamMember[] = [
     id: 'lupita',
     displayName: 'Dra. Lupita Razo',
     role: 'Endodoncia',
-    cedula: '1829759',
+    cedula: null,
     certified: true,
     quote: '',
   },
@@ -27,7 +28,7 @@ export const team: TeamMember[] = [
     id: 'pepe',
     displayName: 'Dr. Pepe',
     role: 'Odontología Integral',
-    cedula: '1829765',
+    cedula: null,
     certified: false,
     quote: '',
   },

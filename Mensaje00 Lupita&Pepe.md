@@ -12,8 +12,8 @@ Con eso activo la dirección completa, el botón "Cómo llegar" y el recuadro de
 
 **2. Horarios de atención** (días y horas).
 
-**3. Nombre completo y especialidad de cada uno**, y a quién corresponde cada cédula profesional (las dos ya las tengo: 1829759 y 1829765).
-Es para la sección "Conoce al equipo". Si gustan, también una frase personal de cada uno para su tarjeta.
+**3. Nombre completo y especialidad de cada uno, y sus cédulas profesionales REALES** (los números que aparecían en la primera versión eran provisionales; por regulación sanitaria no se pueden publicar cédulas que no sean las correctas, así que ya las retiré del sitio).
+Es para la sección "Conoce al equipo" y el pie de página. Si gustan, también una frase personal de cada uno para su tarjeta.
 
 **4. Fotos reales del consultorio y de ustedes.**
 Ideales: interior del consultorio, el microscopio o equipo, y una foto de cada uno (o juntos) atendiendo. Si pueden, también un video corto horizontal (10–15 segundos) del consultorio para el encabezado de la página.

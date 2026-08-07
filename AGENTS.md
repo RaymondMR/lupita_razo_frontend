@@ -93,7 +93,7 @@ Las convenciones de diseño e ingeniería están formalizadas en `.skills/React_
 - **HTML semántico** (`<main>`, `<section>`, `<header>`, `<footer>`) y **accesibilidad no negociable**: contraste AA, estados de foco visibles, ARIA en elementos interactivos; `prefers-reduced-motion` respetado.
 - **Sistema de diseño del brief** (§2 de `docs/PROJECT_BRIEF.md`): azul petróleo `#345E7D` (primario), teal `#178596` (secundario), crema `#F7F5E7` (fondo), **ámbar `#E8A33D` solo en accionables** (CTAs), carbón `#1F232B` (texto). Tipografías self-hosted vía `@fontsource-variable/*`: Montserrat (titulares) + Inter (cuerpo).
 - **TypeScript estricto**: `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, `erasableSyntaxOnly` (ver `tsconfig.app.json`). Usa `import type` para tipos.
-- Reglas de contenido (del brief): sin claims absolutos no sustentables ("100% sin dolor", "el mejor" — regulación COFEPRIS); teléfonos siempre en formato internacional `+52` (click-to-call); claims verificables aprobados: 5 años de experiencia, Certificación Consejo Mexicano de Endodoncia No. 5514689, cédulas profesionales 1829759 y 1829765 (visibles en el footer).
+- Reglas de contenido (del brief): sin claims absolutos no sustentables ("100% sin dolor", "el mejor" — regulación COFEPRIS); teléfonos siempre en formato internacional `+52` (click-to-call); claims verificables aprobados: 5 años de experiencia, Certificación Consejo Mexicano de Endodoncia No. 5514689. **Cédulas profesionales: NO publicar hasta recibir las reales** (los números provisionales 1829759/1829765 se retiraron del sitio el 2026-08-06 — eran inventados).
 
 ## 8. Pruebas
 
@@ -117,4 +117,4 @@ Si agregas pruebas, Vitest es la opción ya predeclarada en el proyecto.
 - Variables previstas (modalidad A): **`VITE_APP_NAME`** y **`VITE_APP_URL`** (ver `.env.example`). Los archivos `.env*` están en `.gitignore`.
 - **Nunca pongas secretos en variables `VITE_*`**: todo lo `VITE_*` se incrusta en el bundle público del cliente.
 - **Datos sensibles de salud (LFPDPPP)**: el sitio no debe recabar datos de salud; el aviso de privacidad adaptado (`Resources/aviso-privacidad.html`) debe declarar que los datos clínicos solo se recaban en consulta/expediente, nunca por el sitio web. Contacto ARCO: WhatsApp `+52 443 402 4856`.
-- El footer legal debe incluir el aviso "la información de este sitio no sustituye una consulta médica" y las cédulas profesionales.
+- El footer legal debe incluir el aviso "la información de este sitio no sustituye una consulta médica" y las cédulas profesionales (solo cuando se tengan las reales).

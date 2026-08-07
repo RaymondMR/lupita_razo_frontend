@@ -26,6 +26,9 @@ export const site = {
     issuer: 'Consejo Mexicano de Endodoncia',
     number: '5514689',
   },
-  cedulas: ['1829759', '1829765'],
+  // TODO: cédulas profesionales REALES pendientes — los números anteriores
+  // (1829759 / 1829765) eran provisionales inventados; corregido 2026-08-06.
+  // No publicar cédulas hasta recibir las reales (COFEPRIS).
+  cedulas: [] as string[],
   legalNotice: 'La información de este sitio no sustituye una consulta médica.',
 } as const

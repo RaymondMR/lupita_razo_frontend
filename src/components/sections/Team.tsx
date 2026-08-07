@@ -44,9 +44,11 @@ export function Team() {
                     {member.displayName}
                   </h3>
                   <p className="text-body text-text-body">{member.role}</p>
-                  <p className="mt-1 text-caption text-text-secondary">
-                    Céd. Prof. {member.cedula}
-                  </p>
+                  {member.cedula && (
+                    <p className="mt-1 text-caption text-text-secondary">
+                      Céd. Prof. {member.cedula}
+                    </p>
+                  )}
                   {member.certified && (
                     <p className="mt-1 text-caption text-text-secondary">
                       Certificación {site.certification.issuer} No.{' '}

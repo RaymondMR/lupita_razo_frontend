@@ -173,7 +173,7 @@ Escala modular 1.250, base 16px (TOKENS §3): caption 13 / body 16 / lead 20 / h
 
 - **Header:** sticky, fondo petróleo texto blanco. Desktop: wordmark + anclas (Servicios, Endodoncia, Equipo, FAQ, Contacto) + toggle tema + CTA ámbar pill. Mobile: wordmark + CTA + hamburguesa → drawer con anclas.
 - **WhatsAppFloat:** botón circular fijo `bottom-4 right-4`, 56px, icono WhatsApp (lucide `MessageCircle`), fondo ámbar, `aria-label="Agendar por WhatsApp"`, enlace `wa.me/524434024856?text=…` con mensaje de atribución (§9.12). Presente en toda la landing.
-- **Footer:** petróleo fuerte; columnas: contacto (dirección, tel `+52 443 402 4856` click-to-call, WhatsApp), enlaces rápidos (anclas), legal (aviso de privacidad, leyenda COFEPRIS "la información de este sitio no sustituye una consulta médica", cédulas 1829759 y 1829765). Sin redes hasta tener URLs (brief §8).
+- **Footer:** petróleo fuerte; columnas: contacto (dirección, tel `+52 443 402 4856` click-to-call, WhatsApp), enlaces rápidos (anclas), legal (aviso de privacidad, leyenda COFEPRIS "la información de este sitio no sustituye una consulta médica", cédulas — solo cuando lleguen las reales). Sin redes hasta tener URLs (brief §8).
 
 ---
 
@@ -221,7 +221,7 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 
 ### 9.7 Conoce al equipo (`#equipo`)
 
-- **Datos:** `team.ts` — Lupita & Pepe: cédulas 1829759/1829765, certificación endodoncia, 5 años de experiencia. `PENDIENTE` (brief §8.1): nombres completos, rol de cada uno y frase personal → mientras: roles provisionales marcados `TODO` y avatar con iniciales (sin fotos falsas).
+- **Datos:** `team.ts` — Lupita & Pepe: certificación endodoncia, 5 años de experiencia; cédulas `PENDIENTE` (las provisionales se retiraron el 2026-08-06 — no publicar hasta recibir las reales). `PENDIENTE` (brief §8.1): nombres completos, rol de cada uno y frase personal → mientras: roles provisionales marcados `TODO` y avatar con iniciales (sin fotos falsas).
 - **Estructura:** 2 cards con avatar de iniciales, rol, cédula, y la certificación en texto en la card del especialista.
 - **Responsive:** apilado → 2 columnas `md:`.
 
@@ -333,7 +333,7 @@ Modalidad A (modalities/A-sin-backend.md §Fase 4). Cada sub-fase se prueba en `
 - [ ] Los 4 estados del formulario implementados y probados; envío real a su destino registrado.
 - [ ] Navegación completa por teclado con focus visible; `prefers-reduced-motion` respetado; contraste AA (13 ítems de QG §4).
 - [ ] Metas: title/description únicos, OG, `lang="es"`, un H1 por página; JSON-LD `Dentist`/`LocalBusiness`.
-- [ ] Claims medibles presentes (5 años, Cert. CME 5514689, cédulas en footer); cero claims absolutos prohibidos; cero placeholders sin marcar `TODO` con su PENDIENTE del brief §8.
+- [ ] Claims medibles presentes (5 años, Cert. CME 5514689; cédulas en footer solo cuando lleguen las reales); cero claims absolutos prohibidos; cero placeholders sin marcar `TODO` con su PENDIENTE del brief §8.
 - [ ] Teléfonos con formato `+52` y click-to-call; un solo número + WhatsApp en todo el sitio.
 - [ ] Aviso de privacidad LFPDPPP con cláusula de datos sensibles; leyenda "no sustituye una consulta médica" en footer.
 - [ ] Firma (Fraunces editorial + fotografía cálida) presente y usada solo donde §7.4 lo permite; sello solo en footer; ámbar solo en accionables.
