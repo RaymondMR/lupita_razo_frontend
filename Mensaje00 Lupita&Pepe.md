@@ -13,6 +13,7 @@ Con eso activo la dirección completa, el botón "Cómo llegar" y el recuadro de
 **2. Horarios de atención** (días y horas).
 
 **3. Nombre completo y especialidad de cada uno, y sus cédulas profesionales REALES** (los números que aparecían en la primera versión eran provisionales; por regulación sanitaria no se pueden publicar cédulas que no sean las correctas, así que ya las retiré del sitio).
+Igualmente, si cuentan con la **certificación del Consejo Mexicano de Endodoncia**, pásenme el número real — el que se mostraba también era provisional y ya lo retiré; con el dato real la volvemos a poner, porque es su mejor sello de confianza.
 Es para la sección "Conoce al equipo" y el pie de página. Si gustan, también una frase personal de cada uno para su tarjeta.
 
 **4. Fotos reales del consultorio y de ustedes.**

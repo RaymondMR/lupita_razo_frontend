@@ -138,7 +138,7 @@ Escala modular 1.250, base 16px (TOKENS §3): caption 13 / body 16 / lead 20 / h
 
 **Doble firma: la palabra editorial y la fotografía cálida.** (1) La frase emocional en **Fraunces itálica petróleo** («Salva tu diente natural.») — solo en el hero y en las citas de testimonios. (2) **Fotografía de tonos cálidos** (provisionales de banco libre, centralizadas y documentadas en `src/assets/images.ts` hasta que el cliente entregue las reales, brief §3): fondo del hero, microscopio en Endodoncia, equipo en Tecnología, consulta en Contacto. Nunca stock de "sonrisa con fondo blanco" genérico; las fotos de personas solo en contexto de consulta, nunca como retratos falsos de los doctores.
 
-**El sello de certificación (`CertificationSeal`)** —firma original de esta spec— fue **degradado a distintivo discreto del footer por decisión del usuario (2026-08-06)**: vive solo en la columna legal, atenuado (`text-white/50`, ~56px), junto al texto de la certificación. No aparece en secciones. Si el cliente lo aprueba en vivo, puede reinstalarse en la sección de Endodoncia.
+**El sello de certificación (`CertificationSeal`)** —firma original de esta spec— primero fue degradado al footer y desde el **2026-08-06 está oculto por completo**: el número de certificación que lleva grabado era provisional. Se reinstala (footer discreto, o sección de Endodoncia si el cliente lo aprueba) solo cuando se reciba el número REAL; basta alimentar `site.certification` en `src/data/site.ts`.
 
 ### 7.5 Otros elementos del sistema
 
@@ -190,7 +190,7 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 
 ### 9.2 Barra de confianza
 
-- **Datos:** `site.ts` — claims confirmados: `5 años de experiencia comprobada`, `Certificación Consejo Mexicano de Endodoncia No. 5514689`. (Reseñas Google: PENDIENTE — no se publica sin dato, brief §3.2.)
+- **Datos:** `site.ts` — claims confirmados: `5 años de experiencia comprobada`. La certificación CME solo se muestra cuando `site.certification` tenga el número REAL (hoy `null` — el provisional se retiró el 2026-08-06). (Reseñas Google: PENDIENTE — no se publica sin dato, brief §3.2.)
 - **Estructura:** franja `bg-bg-subtle` con 2 cifras grandes Montserrat + descriptor. **Regla:** cero claims vacíos sin dato.
 - **Responsive:** apilado → 2 columnas `md:`.
 
@@ -210,7 +210,7 @@ Contenido fuente: módulos de `src/data/` (modalidad A §2). Los 4 estados de UI
 ### 9.5 Especialidad: Endodoncia (`#endodoncia`)
 
 - **Datos:** copy del brief + claims.
-- **Estructura:** qué es (lenguaje paciente), tecnología (microscopio, "sin dolor", "conserva tu pieza natural"), fotografía del microscopio/trabajo clínico + certificación No. 5514689 en texto + **sub-bloque B2B "¿Eres dentista? Refiere a tu paciente"** con CTA WhatsApp (mensaje prellenado B2B).
+- **Estructura:** qué es (lenguaje paciente), tecnología (microscopio, "sin dolor", "conserva tu pieza natural"), fotografía del microscopio/trabajo clínico + certificación CME en texto SOLO cuando se tenga el número real (hoy no se menciona) + **sub-bloque B2B "¿Eres dentista? Refiere a tu paciente"** con CTA WhatsApp (mensaje prellenado B2B).
 - **Responsive:** 1 columna → 2 `lg:` (texto / foto).
 
 ### 9.6 Por qué elegirnos / tecnología (`#tecnologia`)
@@ -333,7 +333,7 @@ Modalidad A (modalities/A-sin-backend.md §Fase 4). Cada sub-fase se prueba en `
 - [ ] Los 4 estados del formulario implementados y probados; envío real a su destino registrado.
 - [ ] Navegación completa por teclado con focus visible; `prefers-reduced-motion` respetado; contraste AA (13 ítems de QG §4).
 - [ ] Metas: title/description únicos, OG, `lang="es"`, un H1 por página; JSON-LD `Dentist`/`LocalBusiness`.
-- [ ] Claims medibles presentes (5 años, Cert. CME 5514689; cédulas en footer solo cuando lleguen las reales); cero claims absolutos prohibidos; cero placeholders sin marcar `TODO` con su PENDIENTE del brief §8.
+- [ ] Claims medibles presentes (5 años; certificación CME y cédulas SOLO con datos reales — los provisionales se retiraron 2026-08-06); cero claims absolutos prohibidos; cero placeholders sin marcar `TODO` con su PENDIENTE del brief §8.
 - [ ] Teléfonos con formato `+52` y click-to-call; un solo número + WhatsApp en todo el sitio.
 - [ ] Aviso de privacidad LFPDPPP con cláusula de datos sensibles; leyenda "no sustituye una consulta médica" en footer.
 - [ ] Firma (Fraunces editorial + fotografía cálida) presente y usada solo donde §7.4 lo permite; sello solo en footer; ámbar solo en accionables.

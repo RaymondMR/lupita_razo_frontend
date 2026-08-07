@@ -49,7 +49,7 @@ export function Team() {
                       Céd. Prof. {member.cedula}
                     </p>
                   )}
-                  {member.certified && (
+                  {member.certified && site.certification && (
                     <p className="mt-1 text-caption text-text-secondary">
                       Certificación {site.certification.issuer} No.{' '}
                       {site.certification.number}

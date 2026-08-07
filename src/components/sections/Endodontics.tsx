@@ -1,5 +1,4 @@
 import { Check } from 'lucide-react'
-import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
 import { photos } from '../../assets/images'
 import { buttonClasses } from '../ui/button'
@@ -27,7 +26,7 @@ export function Endodontics() {
       <div className="mx-auto grid max-w-content items-center gap-10 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-2">
         <div className="max-w-prose">
           <p className="text-caption font-medium uppercase tracking-widest text-brand">
-            Especialidad certificada
+            Nuestra especialidad
           </p>
           <h2
             id="endodoncia-title"
@@ -37,10 +36,12 @@ export function Endodontics() {
           </h2>
           <p className="mt-4 max-w-prose text-lead text-text-body">
             Un tratamiento de conducto a tiempo evita la extracción. Como
-            especialistas certificados por el {site.certification.issuer} (No.{' '}
-            {site.certification.number}), tratamos tu diente con la precisión
+            especialistas en endodoncia, tratamos tu diente con la precisión
             que un caso delicado necesita.
           </p>
+          {/* TODO: reinstalar la mención de la certificación CME cuando se
+              tenga el número REAL (la anterior era provisional, retirada
+              2026-08-06) */}
           <ul className="mt-6 space-y-3">
             {HIGHLIGHTS.map((item) => (
               <li key={item} className="flex items-start gap-3 text-body text-text-body">

@@ -3,7 +3,6 @@ import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { site } from '../../data/site'
 import { whatsAppUrl } from '../../lib/whatsapp'
 import { AnchorLink } from '../ui/AnchorLink'
-import { CertificationSeal } from '../ui/CertificationSeal'
 
 const QUICK_LINKS = [
   { id: 'servicios', label: 'Servicios' },
@@ -90,12 +89,15 @@ export function Footer() {
                 Céd. Prof. {site.cedulas.join(' · ')}
               </li>
             )}
-            <li className="text-caption text-white/80">
-              Certificación {site.certification.issuer} No. {site.certification.number}
-            </li>
-            <li aria-hidden="true" className="pt-3">
-              <CertificationSeal size="sm" className="w-14 text-white/50" />
-            </li>
+            {site.certification && (
+              <li className="text-caption text-white/80">
+                Certificación {site.certification.issuer} No.{' '}
+                {site.certification.number}
+              </li>
+            )}
+            {/* TODO: reinstalar <CertificationSeal> discreto aquí cuando se
+                tenga la certificación REAL (el sello lleva el número grabado;
+                se ocultó el 2026-08-06 por ser provisional) */}
           </ul>
         </div>
       </div>

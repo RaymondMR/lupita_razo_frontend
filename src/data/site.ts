@@ -22,10 +22,10 @@ export const site = {
   // TODO: email de contacto, si se decide tenerlo (brief §8.3)
   email: null as string | null,
   experienceYears: 5,
-  certification: {
-    issuer: 'Consejo Mexicano de Endodoncia',
-    number: '5514689',
-  },
+  // TODO: certificación REAL pendiente — el No. 5514689 era inventado;
+  // retirada del sitio 2026-08-06. No publicar certificación (ni número ni
+  // mención) hasta recibir el dato real (COFEPRIS).
+  certification: null as { issuer: string; number: string } | null,
   // TODO: cédulas profesionales REALES pendientes — los números anteriores
   // (1829759 / 1829765) eran provisionales inventados; corregido 2026-08-06.
   // No publicar cédulas hasta recibir las reales (COFEPRIS).

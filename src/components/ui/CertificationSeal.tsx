@@ -22,7 +22,12 @@ export function CertificationSeal({ size = 'md', className }: CertificationSealP
   const uid = useId()
   const topId = `${uid}-top`
   const bottomId = `${uid}-bottom`
-  const label = `Certificación del ${site.certification.issuer} No. ${site.certification.number}`
+  // Sin número de certificación REAL no se muestra (provisional retirada
+  // 2026-08-06). Al llegar el dato real, alimentar site.certification y
+  // volver a montar el componente (footer o sección de Endodoncia).
+  const cert = site.certification
+  if (!cert) return null
+  const label = `Certificación del ${cert.issuer} No. ${cert.number}`
 
   return (
     <svg
@@ -41,12 +46,12 @@ export function CertificationSeal({ size = 'md', className }: CertificationSealP
       </defs>
       <text fontSize="10.5" fontWeight="600" letterSpacing="1.8" fill="currentColor">
         <textPath href={`#${topId}`} startOffset="50%" textAnchor="middle">
-          {site.certification.issuer.toUpperCase()}
+          {cert.issuer.toUpperCase()}
         </textPath>
       </text>
       <text fontSize="11" fontWeight="600" letterSpacing="1.5" fill="currentColor">
         <textPath href={`#${bottomId}`} startOffset="50%" textAnchor="middle">
-          {`CERT. No. ${site.certification.number}`}
+          {`CERT. No. ${cert.number}`}
         </textPath>
       </text>
       {/* Monograma central */}
